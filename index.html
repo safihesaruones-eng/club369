@@ -1,414 +1,649 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10130e">
-<title>CLUB369 | Premium</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0B0E12">
+<title>CLUB369 | باشگاه رشد شخصی</title>
+
 <style>
-:root{--bg:#0b0e0a;--panel:#151a13;--panel2:#1d2419;--olive:#647747;--gold:#c5a45b;--text:#f2f0e8;--muted:#9ba08f;--line:#30382b;--green:#a4b77d}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#202a1b,#0b0e0a 55%);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
-button,input{font:inherit}
+:root{
+--bg:#0B0E12;
+--panel:#131922;
+--panel2:#19232D;
+--sky:#82CFF0;
+--leaf:#66764B;
+--gold:#C5A45B;
+--text:#F2F5F7;
+--muted:#91A0AC;
+--line:rgba(130,207,240,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+background:
+radial-gradient(ellipse at 85% 0%,#82CFF015,transparent 40%),
+radial-gradient(ellipse at 0% 80%,#66764b18,transparent 35%),
+var(--bg);
+color:var(--text);
+font-family:Tahoma,Arial,sans-serif;
+line-height:1.8;
+min-height:100vh;
+}
+button,input,textarea{font:inherit}
 button{cursor:pointer}
-header{padding:24px 16px;text-align:center;border-bottom:1px solid var(--line);background:#10140f}
-.logo{font-size:30px;font-weight:900;letter-spacing:5px;color:var(--gold)}
-.tag{font-size:10px;letter-spacing:3px;color:var(--muted)}
-.motto{font-size:11px;color:var(--gold);margin-top:12px;direction:ltr}
-nav{display:flex;gap:7px;overflow:auto;padding:12px;position:sticky;top:0;z-index:5;background:#0b0e0af2;border-bottom:1px solid var(--line)}
-nav button{white-space:nowrap;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:8px 13px;font-size:12px}
-nav button.active,.primary{background:var(--olive)!important;color:white!important;border-color:var(--olive)!important}
-main{max-width:950px;margin:auto;padding:18px}
-.page{display:none}.page.active{display:block}
-h2{font-size:19px;color:var(--gold);margin:12px 0}
-h3{font-size:14px;margin:0 0 10px}
-.small,.muted{font-size:12px;color:var(--muted)}
-.hero{padding:28px 20px;border:1px solid #39452f;border-radius:18px;background:linear-gradient(130deg,#202a1b,#11160f);margin-bottom:18px}
-.hero .eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px}
-.hero h1{font-size:26px;margin:8px 0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
-.stat{font-size:25px;font-weight:bold;color:var(--gold)}
-.stat-label{font-size:11px;color:var(--muted)}
-.progress{height:9px;background:#30382b;border-radius:20px;overflow:hidden;margin:12px 0}
-.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--olive),var(--gold));transition:.3s}
-button{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--panel2);color:var(--text)}
-button.primary{font-weight:bold}
-button.danger{color:#e5a19a;border-color:#75453e}
-.actions{display:flex;flex-wrap:wrap;gap:8px}
-input[type=text],input[type=password],select{width:100%;background:#0d110c;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;margin:5px 0 12px}
-.task{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid var(--line);font-size:13px}
-.task:last-child{border:0}
-.task input{accent-color:var(--gold);width:19px;height:19px}
-.task input:checked+label{color:var(--green);text-decoration:line-through}
-.day-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
-.day{padding:8px 2px;text-align:center;border:1px solid var(--line);border-radius:10px;font-size:11px;background:#11160f}
-.day.done{background:#344329;border-color:var(--olive);color:#e8e8d5}
-.day.selected{outline:2px solid var(--gold)}
-canvas{width:100%;height:190px;display:block}
-.hidden{display:none!important}
-.notice{border-right:3px solid var(--gold);padding:10px 12px;background:#29271d;border-radius:8px;font-size:11px;color:#ddd2ae}
-footer{text-align:center;padding:30px 10px;color:var(--muted);font-size:10px}
-@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.app{max-width:1400px;margin:auto;padding:18px}
+header{
+display:flex;align-items:center;justify-content:space-between;
+padding:16px 20px;background:var(--panel);
+border:1px solid var(--line);border-radius:20px;
+margin-bottom:22px;gap:12px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+width:54px;height:54px;display:grid;place-items:center;
+border:1px solid var(--gold);border-radius:17px;
+background:linear-gradient(145deg,#233846,#0B0E12);
+color:var(--sky);font-size:21px;font-weight:bold;
+box-shadow:0 0 24px #82cff022;
+}
+.brand h1{font-size:21px;letter-spacing:2px}
+.brand small{font-size:10px;color:var(--muted)}
+.date{font-size:12px;color:var(--muted)}
+.hero{
+padding:35px;border:1px solid var(--line);
+border-radius:25px;margin-bottom:22px;
+background:linear-gradient(120deg,#82cff018,transparent 55%),
+linear-gradient(300deg,#66764b22,transparent 55%),var(--panel);
+position:relative;overflow:hidden;
+}
+.hero:after{
+content:"369";position:absolute;left:22px;top:-10px;
+font-size:105px;font-weight:900;color:#82cff008;
+}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:3px}
+.hero h2{font-size:clamp(25px,5vw,38px);margin:8px 0}
+.hero h2 span{color:var(--sky)}
+.hero p{color:var(--muted);font-size:13px;max-width:650px}
+.stats{
+display:grid;grid-template-columns:repeat(4,1fr);
+gap:12px;margin-bottom:25px;
+}
+.stat{
+padding:18px;background:var(--panel);
+border:1px solid var(--line);border-radius:17px;
+}
+.stat .symbol{color:var(--sky);font-size:21px}
+.stat strong{display:block;font-size:26px;margin:5px 0}
+.stat small{color:var(--muted);font-size:11px}
+.heading{
+display:flex;align-items:center;justify-content:space-between;
+margin:26px 0 14px;
+}
+.heading h3{font-size:17px}
+.heading span{font-size:10px;color:var(--muted)}
+.menu{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:11px;margin-bottom:25px;
+}
+.menu button{
+text-align:right;background:var(--panel);
+color:var(--text);border:1px solid var(--line);
+padding:16px;border-radius:15px;transition:.2s;
+}
+.menu button:hover{border-color:var(--sky);transform:translateY(-2px)}
+.ico{display:block;font-size:23px;color:var(--sky)}
+.menu strong{display:block;font-size:13px}
+.menu small{color:var(--muted);font-size:10px}
+.panel{
+background:var(--panel);border:1px solid var(--line);
+border-radius:19px;padding:21px;margin-bottom:16px;
+min-width:0;
+}
+.panel h3{font-size:17px;margin-bottom:5px}
+.muted{font-size:12px;color:var(--muted);margin-bottom:15px}
+.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+textarea,input{
+width:100%;background:#0D131A;color:var(--text);
+border:1px solid var(--line);border-radius:12px;
+padding:13px;outline:none;
+}
+textarea{min-height:100px;resize:vertical}
+textarea:focus,input:focus{border-color:var(--sky)}
+.primary{
+border:0;background:linear-gradient(110deg,#82CFF0,#5CA8CA);
+color:#07121A;font-weight:bold;padding:11px 17px;
+border-radius:11px;margin-top:10px;
+}
+.secondary{
+background:#1B2933;color:var(--sky);
+border:1px solid var(--line);border-radius:11px;
+padding:10px 15px;
+}
+.gold-button{
+background:linear-gradient(110deg,#C5A45B,#92733B);
+color:#17130A;border:0;border-radius:11px;padding:11px 16px;
+}
+.session-list{display:grid;gap:10px;margin-top:17px}
+.session{
+display:flex;align-items:center;justify-content:space-between;
+gap:10px;background:#101720;border:1px solid var(--line);
+border-radius:13px;padding:13px;
+}
+.session strong{font-size:13px;display:block}
+.session small{color:var(--muted);font-size:10px}
+.progress-track{
+height:9px;background:#29343E;border-radius:20px;
+overflow:hidden;margin:12px 0;
+}
+.progress-fill{
+height:100%;width:0%;
+background:linear-gradient(90deg,var(--leaf),var(--sky));
+transition:width .3s;
+}
+.page[hidden]{display:none!important}
+.page{animation:appear .3s ease}
+@keyframes appear{
+from{opacity:0;transform:translateY(7px)}
+to{opacity:1;transform:translateY(0)}
+}
+.day-grid{
+display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+}
+.day-card{
+background:#101720;border:1px solid var(--line);
+border-radius:13px;padding:12px;
+}
+.day-card strong{color:var(--sky);font-size:13px}
+.day-card p{font-size:11px;color:var(--muted);margin:8px 0}
+.day-card input{width:auto;accent-color:var(--sky)}
+.journal-card{
+background:#101720;border:1px solid var(--line);
+border-radius:13px;padding:14px;margin-top:10px;
+}
+.journal-card small{color:var(--gold)}
+.journal-card p{white-space:pre-wrap;font-size:13px;margin-top:8px}
+.bottom-nav{display:none}
+footer{text-align:center;color:#657482;font-size:10px;padding:30px}
+@media(max-width:850px){
+.stats{grid-template-columns:repeat(2,1fr)}
+.grid{grid-template-columns:1fr}
+}
+@media(max-width:550px){
+.app{padding:11px;padding-bottom:85px}
+header{padding:12px}
+.brand h1{font-size:17px}
+.date{display:none}
+.hero{padding:25px 19px}
+.menu{grid-template-columns:repeat(2,1fr);gap:9px}
+.menu button{padding:13px}
+.panel{padding:15px}
+.bottom-nav{
+display:flex;position:fixed;bottom:0;right:0;left:0;
+z-index:20;justify-content:space-around;
+padding:10px 3px calc(10px + env(safe-area-inset-bottom));
+background:#0B0E12F5;border-top:1px solid var(--line);
+}
+.bottom-nav button{background:none;border:0;color:var(--muted);font-size:10px}
+.bottom-nav span{display:block;font-size:19px}
+}
 </style>
 </head>
+
 <body>
+<div class="app">
+
 <header>
- <div class="logo">CLUB369</div>
- <div class="tag">DISCIPLINE • ENERGY • TRANSFORMATION</div>
- <div class="motto">In the name of God, in the memory of God, for God</div>
+<div class="brand">
+<div class="logo">369</div>
+<div>
+<h1>CLUB369</h1>
+<small>THE ART OF PERSONAL GROWTH</small>
+</div>
+</div>
+<div class="date" id="todayDate"></div>
 </header>
 
-<nav>
- <button class="active" data-page="home">خانه</button>
- <button data-page="journey">مسیر ۲۱ روزه</button>
- <button data-page="charts">نمودارها</button>
- <button data-page="profile">پروفایل</button>
- <button data-page="admin">مدیریت</button>
+<section class="hero">
+<div class="eyebrow">IN THE NAME OF GOD</div>
+<h2>به دنیای <span>۳۶۹</span> خوش آمدی</h2>
+<p>هر روز فرصتی تازه برای تمرکز، نظم و ساختن نسخه بهتر خودت است. قدم‌های کوچک امروز، مسیر فردای تو را می‌سازند.</p>
+</section>
+
+<section class="stats">
+<div class="stat"><div class="symbol">✦</div><strong id="statDays">۰</strong><small>روزهای فعالیت</small></div>
+<div class="stat"><div class="symbol">◎</div><strong id="statSessions">۰</strong><small>تمرین‌های انجام‌شده</small></div>
+<div class="stat"><div class="symbol">♧</div><strong id="statTasks">۰</strong><small>فعالیت‌های تکمیل‌شده</small></div>
+<div class="stat"><div class="symbol">♛</div><strong id="statLevel">۱</strong><small>سطح باشگاه</small></div>
+</section>
+
+<div class="heading">
+<h3>فضای شخصی تو</h3>
+<span>YOUR PERSONAL SPACE</span>
+</div>
+
+<nav class="menu">
+<button onclick="showSection('dashboard')"><span class="ico">⌂</span><strong>داشبورد</strong><small>نمای کلی پیشرفت</small></button>
+<button onclick="showSection('practice')"><span class="ico">✧</span><strong>تمرین ۳۶۹</strong><small>صبح، ظهر و شب</small></button>
+<button onclick="showSection('journey')"><span class="ico">◷</span><strong>مسیر ۲۱ روزه</strong><small>برنامه رشد روزانه</small></button>
+<button onclick="showSection('notes')"><span class="ico">▤</span><strong>دفتر نیت‌ها</strong><small>یادداشت‌های شخصی</small></button>
+<button onclick="showSection('progress')"><span class="ico">⌁</span><strong>نمودار پیشرفت</strong><small>بررسی عملکرد</small></button>
+<button onclick="showSection('settings')"><span class="ico">⚙</span><strong>تنظیمات</strong><small>مدیریت اطلاعات</small></button>
 </nav>
 
 <main>
-<section id="home" class="page active">
- <div class="hero">
-  <div class="eyebrow">WELCOME TO YOUR JOURNEY</div>
-  <h1>به باشگاه ۳۶۹ خوش آمدی</h1>
-  <p class="small">هر روز یک قدم؛ هر قدم نزدیک‌تر به نسخه بهتر خودت.</p>
- </div>
- <h2>نمای کلی عملکرد</h2>
- <div class="grid">
-  <div class="card"><div class="stat" id="homePercent">۰٪</div><div class="stat-label">پیشرفت کل</div></div>
-  <div class="card"><div class="stat" id="homeDays">۰ / ۲۱</div><div class="stat-label">روزهای تکمیل‌شده</div></div>
-  <div class="card"><div class="stat" id="homeTasks">۰</div><div class="stat-label">فعالیت‌های انجام‌شده</div></div>
-  <div class="card"><div class="stat" id="homeStreak">۰</div><div class="stat-label">روزهای کامل متوالی</div></div>
- </div>
- <div class="card">
-  <h3>مسیر پیشرفت</h3>
-  <div class="progress"><span id="homeBar"></span></div>
-  <p class="small" id="homeMessage">شروع سفر تو از همین امروز است.</p>
-  <button class="primary" onclick="showPage('journey')">ادامه مسیر ۲۱ روزه</button>
- </div>
- <div class="card">
-  <h3>فعالیت‌های روز انتخاب‌شده</h3>
-  <div id="homeTasksList"></div>
-  <button onclick="showPage('journey')">مشاهده برنامه کامل</button>
- </div>
+
+<section id="dashboard" class="page">
+<div class="heading"><h3>داشبورد امروز</h3><span>DAILY OVERVIEW</span></div>
+<div class="grid">
+<div class="panel">
+<h3>تمرین امروز ۳۶۹</h3>
+<p class="muted">نیت خود را بنویس و سه مرحله روزانه را دنبال کن.</p>
+<textarea id="mainIntention" placeholder="نیت یا هدف امروزت را بنویس..."></textarea>
+<button class="primary" onclick="saveIntention()">ذخیره نیت امروز</button>
+<div class="session-list">
+<div class="session"><div><strong>☀️ مرحله صبح</strong><small>۳ بار نوشتن نیت</small></div><strong>۳</strong></div>
+<div class="session"><div><strong>🌤 مرحله ظهر</strong><small>۶ بار نوشتن نیت</small></div><strong>۶</strong></div>
+<div class="session"><div><strong>🌙 مرحله شب</strong><small>۹ بار نوشتن نیت</small></div><strong>۹</strong></div>
+</div>
+</div>
+<div class="panel">
+<h3>پیشرفت امروز</h3>
+<p class="muted">سه مرحله تمرین روزانه</p>
+<div style="font-size:38px;color:var(--gold);margin:15px 0">✦</div>
+<h2 id="todayPercent">۰٪</h2>
+<div class="progress-track"><div class="progress-fill" id="todayProgress"></div></div>
+<p class="muted" id="todayMessage">اولین قدم را بردار.</p>
+<button class="secondary" onclick="showSection('practice')">رفتن به تمرین</button>
+</div>
+</div>
 </section>
 
-<section id="journey" class="page">
- <h2>برنامه ۲۱ روزه</h2>
- <p class="small">روز موردنظرت را انتخاب کن و فعالیت‌ها را ثبت کن.</p>
- <div class="card"><div class="day-grid" id="dayGrid"></div></div>
- <div class="card">
-  <h3 id="dayTitle">روز اول</h3>
-  <div class="progress"><span id="dayBar"></span></div>
-  <p class="small" id="dayStatus"></p>
-  <div id="taskList"></div>
- </div>
- <div class="actions">
-  <button onclick="changeDay(-1)">روز قبل</button>
-  <button onclick="changeDay(1)">روز بعد</button>
- </div>
+<section id="practice" class="page" hidden>
+<div class="heading"><h3>تمرین اختصاصی ۳۶۹</h3><span>DAILY PRACTICE</span></div>
+<div class="panel">
+<h3>نیت امروز</h3>
+<p class="muted">یک جمله روشن و مثبت انتخاب کن.</p>
+<textarea id="practiceIntention" placeholder="جمله نیت تو..."></textarea>
+<div class="session-list">
+<div class="session"><div><strong>☀️ صبح</strong><small>۳ مرتبه</small></div><button class="primary" id="morningBtn" onclick="completeSession('morning')">ثبت انجام</button></div>
+<div class="session"><div><strong>🌤 ظهر</strong><small>۶ مرتبه</small></div><button class="primary" id="noonBtn" onclick="completeSession('noon')">ثبت انجام</button></div>
+<div class="session"><div><strong>🌙 شب</strong><small>۹ مرتبه</small></div><button class="primary" id="nightBtn" onclick="completeSession('night')">ثبت انجام</button></div>
+</div>
+<p class="muted" style="margin-top:20px">این تمرین برای تمرکز و خودبازاندیشی است؛ نوشتن به‌تنهایی تحقق خواسته‌ها را تضمین نمی‌کند.</p>
+</div>
 </section>
 
-<section id="charts" class="page">
- <h2>مرکز تحلیل عملکرد</h2>
- <div class="card">
-  <h3>پیشرفت ۲۱ روزه</h3>
-  <canvas id="chart21"></canvas>
-  <p class="small">تعداد فعالیت‌های انجام‌شده در هر روز</p>
- </div>
- <div class="card">
-  <h3>عملکرد هفتگی مسیر</h3>
-  <canvas id="chart7"></canvas>
-  <p class="small">مقایسه فعالیت‌های هفت روز اخیر</p>
- </div>
- <div class="grid">
-  <div class="card"><div class="stat" id="chartDone">۰</div><div class="stat-label">کل فعالیت‌ها</div></div>
-  <div class="card"><div class="stat" id="chartRate">۰٪</div><div class="stat-label">میانگین تکمیل</div></div>
- </div>
+<section id="journey" class="page" hidden>
+<div class="heading"><h3>مسیر ۲۱ روزه</h3><span>21 DAYS JOURNEY</span></div>
+<div class="panel">
+<h3>برنامه رشد شخصی</h3>
+<p class="muted">فعالیت‌های روزانه را انجام بده و ثبت کن.</p>
+<div class="day-grid" id="journeyDays"></div>
+</div>
 </section>
 
-<section id="profile" class="page">
- <h2>پروفایل شخصی</h2>
- <div class="card">
-  <h3>اطلاعات تو</h3>
-  <label class="small">نام نمایشی</label>
-  <input id="displayName" type="text" placeholder="نام خودت را وارد کن">
-  <button class="primary" onclick="saveProfile()">ذخیره پروفایل</button>
- </div>
- <div class="card">
-  <h3>گزارش عملکرد</h3>
-  <p>روزهای تکمیل‌شده: <b id="profileDays">۰</b> از ۲۱</p>
-  <p>فعالیت‌های انجام‌شده: <b id="profileTasks">۰</b> از ۱۰۵</p>
-  <p>درصد پیشرفت: <b id="profilePercent">۰٪</b></p>
- </div>
+<section id="notes" class="page" hidden>
+<div class="heading"><h3>دفتر نیت‌ها و یادداشت‌ها</h3><span>MY JOURNAL</span></div>
+<div class="panel">
+<h3>امروز چه چیزی در ذهن توست؟</h3>
+<textarea id="journalInput" placeholder="افکار، احساسات و اتفاقات امروزت..."></textarea>
+<button class="primary" onclick="saveJournal()">ثبت یادداشت</button>
+<div id="journalList" style="margin-top:20px"></div>
+</div>
 </section>
 
-<section id="admin" class="page">
- <h2>پنل مدیریت CLUB369</h2>
- <div id="adminLogin" class="card">
-  <p class="small">ورود مدیر اصلی</p>
-  <label class="small">نام کاربری</label>
-  <input id="username" type="text" placeholder="نام کاربری">
-  <label class="small">رمز عبور</label>
-  <input id="password" type="password" placeholder="رمز عبور">
-  <button class="primary" onclick="login()">ورود به پنل</button>
-  <p id="loginMessage" class="small"></p>
- </div>
- <div id="adminPanel" class="hidden">
-  <div class="card">
-   <h3>تنظیمات حساب مدیر</h3>
-   <label class="small">رمز فعلی</label>
-   <input id="oldPass" type="password" placeholder="رمز فعلی">
-   <label class="small">نام کاربری جدید</label>
-   <input id="newUser" type="text" placeholder="نام کاربری جدید">
-   <label class="small">رمز جدید، حداقل ۶ نویسه</label>
-   <input id="newPass" type="password" placeholder="رمز جدید">
-   <button class="primary" onclick="changeAccount()">ذخیره تغییرات</button>
-   <p id="accountMessage" class="small"></p>
-  </div>
-  <div class="card">
-   <h3>مدیریت اطلاعات</h3>
-   <div class="actions">
-    <button class="primary" onclick="backup()">دریافت نسخه پشتیبان</button>
-    <button onclick="document.getElementById('restoreFile').click()">بازیابی نسخه پشتیبان</button>
-    <input id="restoreFile" type="file" accept=".json,application/json" class="hidden" onchange="restoreBackup(event)">
-   </div>
-   <hr>
-   <button class="danger" onclick="resetProgress()">پاک کردن پیشرفت ۲۱ روزه</button>
-   <p id="adminMessage" class="small"></p>
-  </div>
-  <button onclick="logout()">خروج از پنل مدیر</button>
- </div>
- <div class="notice" style="margin-top:14px">
-  هشدار امنیتی: ورود این نسخه آزمایشی و محلی است. برای سایت عمومی، احراز هویت امن سمت سرور لازم است.
- </div>
+<section id="progress" class="page" hidden>
+<div class="heading"><h3>گزارش پیشرفت</h3><span>MY PERFORMANCE</span></div>
+<div class="panel">
+<h3>نمودار مسیر ۲۱ روزه</h3>
+<p class="muted">فعالیت‌های تکمیل‌شده در طول برنامه</p>
+<div id="progressSummary"></div>
+<canvas id="progressChart" width="600" height="260" style="width:100%;margin-top:20px"></canvas>
+</div>
 </section>
+
+<section id="settings" class="page" hidden>
+<div class="heading"><h3>تنظیمات باشگاه</h3><span>PERSONAL SETTINGS</span></div>
+<div class="panel">
+<h3>مدیریت اطلاعات</h3>
+<p class="muted">اطلاعات در مرورگر همین دستگاه ذخیره می‌شوند.</p>
+<button class="secondary" onclick="exportBackup()">دریافت نسخه پشتیبان</button>
+<div style="height:18px"></div>
+<label>بازیابی نسخه پشتیبان</label>
+<input type="file" id="backupFile" accept=".json">
+<button class="primary" onclick="importBackup()">بازیابی اطلاعات</button>
+<p class="muted" style="margin-top:20px">این نسخه ورود امن مدیریتی یا همگام‌سازی آنلاین ندارد. برای این امکانات باید سرور و احراز هویت واقعی اضافه شود.</p>
+</div>
+</section>
+
 </main>
-<footer>CLUB369 • BUILT WITH PURPOSE • 369</footer>
+
+<nav class="bottom-nav">
+<button onclick="showSection('dashboard')"><span>⌂</span>خانه</button>
+<button onclick="showSection('practice')"><span>✧</span>۳۶۹</button>
+<button onclick="showSection('journey')"><span>◷</span>۲۱ روز</button>
+<button onclick="showSection('notes')"><span>▤</span>دفتر</button>
+<button onclick="showSection('settings')"><span>⚙</span>تنظیمات</button>
+</nav>
+
+<footer>CLUB369 · GROW WITH PURPOSE · BUILD WITH DISCIPLINE</footer>
+</div>
 
 <script>
-const activities=[
- "بیداری و شروع آگاهانه روز",
- "مدیتیشن، تمرکز یا دعا",
- "فعالیت بدنی و مراقبت از بدن",
- "یادگیری و مطالعه",
- "مرور اهداف و ثبت شکرگزاری"
-];
-const KEY="club369_premium_v2";
-const defaults={progress:{},name:"عضو باشگاه ۳۶۹",account:{user:"369admin",pass:"369369"}};
-let data;
+"use strict";
+
+const KEY="club369_final_v1";
+const defaults={
+intention:"",
+sessions:{},
+days:{},
+journals:[]
+};
+
+function loadData(){
 try{
- data=JSON.parse(localStorage.getItem(KEY))||defaults;
-}catch(e){data=defaults}
-data.progress=data.progress||{};
-data.account=data.account||defaults.account;
-let selected=1,logged=false;
+const saved=localStorage.getItem(KEY);
+return saved?{...defaults,...JSON.parse(saved)}:{...defaults};
+}catch(e){return {...defaults};}
+}
 
-function fa(n){return Number(n).toLocaleString("fa-IR")}
-function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
-function countDay(d){return (data.progress[d]||[]).length}
-function complete(d){return countDay(d)>=activities.length}
-function totals(){
- let days=0,tasks=0;
- for(let d=1;d<=21;d++){
-  if(complete(d))days++;
-  tasks+=countDay(d);
- }
- return {days,tasks,pct:Math.round(tasks/105*100)};
-}
-function showPage(id){
- document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
- if(id==="charts")drawCharts();
-}
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+let data=loadData();
 
-function renderDays(){
- const grid=document.getElementById("dayGrid");grid.innerHTML="";
- for(let d=1;d<=21;d++){
-  const b=document.createElement("button");
-  b.className="day"+(complete(d)?" done":"")+(selected===d?" selected":"");
-  b.innerHTML=fa(d)+"<small>"+(complete(d)?"تکمیل":"روز")+"</small>";
-  b.onclick=()=>{selected=d;renderDays();renderTasks()};
-  grid.appendChild(b);
- }
+function saveData(){
+try{
+localStorage.setItem(KEY,JSON.stringify(data));
+updateDashboard();
+}catch(e){
+alert("فضای ذخیره‌سازی مرورگر در دسترس نیست.");
 }
-function renderTasks(){
- document.getElementById("dayTitle").textContent="روز "+fa(selected);
- const arr=data.progress[selected]||[];
- const pct=Math.round(arr.length/5*100);
- document.getElementById("dayBar").style.width=pct+"%";
- document.getElementById("dayStatus").textContent=fa(arr.length)+" از ۵ فعالیت انجام شده";
- const box=document.getElementById("taskList");box.innerHTML="";
- activities.forEach((a,i)=>{
-  const row=document.createElement("div");row.className="task";
-  const check=document.createElement("input");check.type="checkbox";
-  check.checked=arr.includes(i);
-  check.onchange=()=>{
-   let current=data.progress[selected]||[];
-   data.progress[selected]=check.checked?[...current,i]:current.filter(x=>x!==i);
-   save();
-  };
-  const label=document.createElement("label");label.textContent=a;
-  row.append(check,label);box.appendChild(row);
- });
 }
-function changeDay(n){
- selected=Math.max(1,Math.min(21,selected+n));
- renderDays();renderTasks();
+
+function todayKey(){
+const d=new Date();
+return [
+d.getFullYear(),
+String(d.getMonth()+1).padStart(2,"0"),
+String(d.getDate()).padStart(2,"0")
+].join("-");
 }
-function render(){
- const t=totals();
- document.getElementById("homePercent").textContent=fa(t.pct)+"٪";
- document.getElementById("homeDays").textContent=fa(t.days)+" / ۲۱";
- document.getElementById("homeTasks").textContent=fa(t.tasks);
- document.getElementById("homeBar").style.width=t.pct+"%";
- document.getElementById("homeMessage").textContent=t.pct===100?"تبریک! مسیر ۲۱ روزه را کامل کردی.":"هر قدم کوچک، یک پیشرفت بزرگ است.";
- let streak=0;
- for(let d=21;d>=1;d--){if(complete(d))streak++;else if(streak)break}
- document.getElementById("homeStreak").textContent=fa(streak);
- document.getElementById("completedText").textContent=fa(t.days)+" روز از ۲۱ روز تکمیل شده";
- document.getElementById("profileDays").textContent=fa(t.days);
- document.getElementById("profileTasks").textContent=fa(t.tasks);
- document.getElementById("profilePercent").textContent=fa(t.pct)+"٪";
- document.getElementById("chartDone").textContent=fa(t.tasks);
- document.getElementById("chartRate").textContent=fa(t.pct)+"٪";
- document.getElementById("profileName").textContent=data.name;
- document.getElementById("displayName").value=data.name;
- document.getElementById("homeTasksList").innerHTML="";
- (data.progress[selected]||[]).forEach(i=>{
-  const p=document.createElement("p");p.className="small";p.textContent="✓ "+activities[i];
-  document.getElementById("homeTasksList").appendChild(p);
- });
- if(!(data.progress[selected]||[]).length){
-  document.getElementById("homeTasksList").textContent="هنوز فعالیتی برای این روز ثبت نشده است.";
- }
- renderDays();renderTasks();
- if(document.getElementById("charts").classList.contains("active"))drawCharts();
+
+function todaySessions(){
+const key=todayKey();
+if(!data.sessions[key]){
+data.sessions[key]={morning:false,noon:false,night:false};
 }
-function drawChart(id,values,maxValue){
- const canvas=document.getElementById(id);
- const rect=canvas.getBoundingClientRect();
- const ratio=window.devicePixelRatio||1;
- canvas.width=Math.max(300,rect.width)*ratio;
- canvas.height=190*ratio;
- const ctx=canvas.getContext("2d");
- ctx.scale(ratio,ratio);
- const w=canvas.width/ratio,h=190;
- const left=30,right=12,top=18,bottom=28;
- const cw=w-left-right,ch=h-top-bottom;
- ctx.strokeStyle="#30382b";ctx.lineWidth=1;
- for(let j=0;j<=4;j++){
-  const y=top+ch*j/4;
-  ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-right,y);ctx.stroke();
- }
- const step=cw/Math.max(1,values.length);
- values.forEach((v,i)=>{
-  const bh=Math.max(2,ch*v/maxValue);
-  const x=left+i*step+step*.18;
-  const y=top+ch-bh;
-  ctx.fillStyle="#8b9b61";
-  ctx.beginPath();
-  ctx.roundRect(x,y,Math.max(4,step*.58),bh,4);
-  ctx.fill();
-  if(values.length<=21){
-   ctx.fillStyle="#a5a897";ctx.font="9px Tahoma";ctx.textAlign="center";
-   ctx.fillText(String(i+1),x+step*.29,h-8);
-  }
- });
+return data.sessions[key];
 }
-function drawCharts(){
- drawChart("chart21",Array.from({length:21},(_,i)=>countDay(i+1)),5);
- const week=Array.from({length:7},(_,i)=>countDay(Math.max(1,selected-6+i)));
- drawChart("chart7",week,5);
-}
-function saveProfile(){
- const name=document.getElementById("displayName").value.trim();
- if(!name)return alert("لطفاً نام را وارد کن.");
- data.name=name;save();alert("پروفایل ذخیره شد.");
-}
-function login(){
- const u=document.getElementById("username").value;
- const p=document.getElementById("password").value;
- if(u===data.account.user&&p===data.account.pass){
-  logged=true;
-  document.getElementById("adminLogin").classList.add("hidden");
-  document.getElementById("adminPanel").classList.remove("hidden");
-  document.getElementById("newUser").value=data.account.user;
-  document.getElementById("adminProfileName").value=data.name;
-  document.getElementById("loginMessage").textContent="";
- }else{
-  document.getElementById("loginMessage").textContent="نام کاربری یا رمز اشتباه است.";
- }
-}
-function logout(){
- logged=false;
- document.getElementById("adminLogin").classList.remove("hidden");
- document.getElementById("adminPanel").classList.add("hidden");
- document.getElementById("password").value="";
-}
-function changeAccount(){
- if(!logged)return;
- const old=document.getElementById("oldPass").value;
- const next=document.getElementById("newPass").value;
- const user=document.getElementById("newUser").value.trim();
- const msg=document.getElementById("accountMessage");
- if(old!==data.account.pass){msg.textContent="رمز فعلی درست نیست.";return}
- if(!user||next.length<6){msg.textContent="نام کاربری لازم است و رمز باید حداقل ۶ نویسه باشد.";return}
- data.account={user:user,pass:next};
- save();
- document.getElementById("oldPass").value="";
- document.getElementById("newPass").value="";
- msg.textContent="اطلاعات ورود ذخیره شد.";
-}
-function backup(){
- const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;a.download="club369-backup.json";a.click();
- URL.revokeObjectURL(url);
-}
-function restoreBackup(event){
- if(!logged)return;
- const file=event.target.files[0];if(!file)return;
- const reader=new FileReader();
- reader.onload=()=>{
-  try{
-   const imported=JSON.parse(reader.result);
-   if(!imported.progress||!imported.account)throw new Error();
-   data=imported;save();
-   document.getElementById("adminMessage").textContent="نسخه پشتیبان بازیابی شد.";
-  }catch(e){alert("فایل پشتیبان معتبر نیست.")}
- };
- reader.readAsText(file);
-}
-function resetProgress(){
- if(!logged)return;
- if(confirm("آیا مطمئنی که تمام پیشرفت ۲۱ روزه پاک شود؟")){
-  data.progress={};save();
-  document.getElementById("adminMessage").textContent="پیشرفت پاک شد.";
- }
-}
-document.getElementById("restoreButton").onclick=()=>document.getElementById("restoreFile").click();
-document.getElementById("adminButton").onclick=()=>showPage("admin");
-document.getElementById("logoutButton").onclick=logout;
-document.getElementById("saveProfile").onclick=()=>{
- if(!logged)return;
- data.name=document.getElementById("adminProfileName").value.trim()||data.name;
- save();
- document.getElementById("adminMessage").textContent="نام پروفایل ذخیره شد.";
-};
-document.getElementById("daySelect").innerHTML=Array.from({length:21},(_,i)=>'<option value="'+(i+1)+'">روز '+fa(i+1)+'</option>').join("");
-document.getElementById("daySelect").onchange=e=>{
- selected=Number(e.target.value);render();
-};
-window.addEventListener("resize",()=>{
- if(document.getElementById("charts").classList.contains("active"))drawCharts();
+
+function showSection(id){
+document.querySelectorAll(".page").forEach(page=>{
+page.hidden=page.id!==id;
 });
-render();
+window.scrollTo({top:0,behavior:"smooth"});
+if(id==="journey")renderJourney();
+if(id==="notes")renderJournals();
+if(id==="progress")drawChart();
+if(id==="dashboard")updateDashboard();
+}
+
+function updateDate(){
+document.getElementById("todayDate").textContent=
+new Intl.DateTimeFormat("fa-IR",{
+weekday:"long",day:"numeric",month:"long"
+}).format(new Date());
+}
+
+function saveIntention(){
+const value=document.getElementById("mainIntention").value.trim();
+if(!value){alert("ابتدا نیت امروزت را بنویس.");return;}
+data.intention=value;
+saveData();
+alert("نیت امروز ذخیره شد ❤️");
+}
+
+function completeSession(type){
+const input=document.getElementById("practiceIntention");
+const intention=input.value.trim()||data.intention;
+if(!intention){alert("ابتدا نیت خودت را بنویس.");return;}
+
+const sessions=todaySessions();
+if(sessions[type]){alert("این مرحله قبلاً ثبت شده است.");return;}
+
+sessions[type]=true;
+data.intention=intention;
+saveData();
+updateSessionButtons();
+alert("آفرین! مرحله با موفقیت ثبت شد.");
+}
+
+function updateSessionButtons(){
+const sessions=todaySessions();
+[
+["morning","morningBtn"],
+["noon","noonBtn"],
+["night","nightBtn"]
+].forEach(([key,id])=>{
+const button=document.getElementById(id);
+button.textContent=sessions[key]?"✓ انجام شد":"ثبت انجام";
+button.disabled=sessions[key];
+button.style.opacity=sessions[key]?".55":"1";
+});
+}
+
+function updateDashboard(){
+const sessions=todaySessions();
+const completed=Object.values(sessions).filter(Boolean).length;
+const percent=Math.round(completed/3*100);
+
+document.getElementById("todayPercent").textContent=
+percent.toLocaleString("fa-IR")+"٪";
+document.getElementById("todayProgress").style.width=percent+"%";
+document.getElementById("todayMessage").textContent=
+completed===3?"عالی! هر سه مرحله امروز تکمیل شد.":"ادامه بده؛ هر قدم کوچک ارزشمند است.";
+
+const activeDays=Object.values(data.sessions).filter(day=>
+Object.values(day).some(Boolean)
+).length;
+
+const sessionCount=Object.values(data.sessions).reduce(
+(sum,day)=>sum+Object.values(day).filter(Boolean).length,0
+);
+
+const taskCount=Object.values(data.days).filter(Boolean).length;
+
+document.getElementById("statDays").textContent=activeDays.toLocaleString("fa-IR");
+document.getElementById("statSessions").textContent=sessionCount.toLocaleString("fa-IR");
+document.getElementById("statTasks").textContent=taskCount.toLocaleString("fa-IR");
+document.getElementById("statLevel").textContent=
+(1+Math.floor((activeDays+taskCount)/10)).toLocaleString("fa-IR");
+
+const main=document.getElementById("mainIntention");
+const practice=document.getElementById("practiceIntention");
+
+if(document.activeElement!==main)main.value=data.intention||"";
+if(document.activeElement!==practice)practice.value=data.intention||"";
+
+updateSessionButtons();
+}
+
+const tasks=[
+"تعیین هدف اصلی",
+"۱۰ دقیقه تمرکز",
+"نوشتن سه مورد سپاسگزاری",
+"مرتب کردن فضای شخصی",
+"مطالعه ۱۵ دقیقه",
+"پیاده‌روی یا تحرک",
+"مرور هفته اول",
+"نوشتن اهداف کوتاه‌مدت",
+"کاهش حواس‌پرتی",
+"تمرین نظم شخصی",
+"ثبت یک موفقیت کوچک",
+"زمان برای یادگیری",
+"مرور عادت‌های روزانه",
+"ارزیابی نیمه مسیر",
+"انجام یک کار عقب‌افتاده",
+"تمرین صبوری",
+"برنامه‌ریزی فردا",
+"مرور دستاوردها",
+"اصلاح یک عادت",
+"ثبت تجربه‌های مسیر",
+"جمع‌بندی و جشن پیشرفت"
+];
+
+function renderJourney(){
+const container=document.getElementById("journeyDays");
+container.innerHTML="";
+
+tasks.forEach((task,index)=>{
+const day=index+1;
+const card=document.createElement("div");
+card.className="day-card";
+
+const title=document.createElement("strong");
+title.textContent="روز "+day;
+
+const description=document.createElement("p");
+description.textContent=task;
+
+const checkbox=document.createElement("input");
+checkbox.type="checkbox";
+checkbox.checked=Boolean(data.days[day]);
+checkbox.setAttribute("aria-label","تکمیل روز "+day);
+
+checkbox.onchange=()=>{
+data.days[day]=checkbox.checked;
+saveData();
+renderJourney();
+};
+
+card.append(title,description,checkbox);
+container.appendChild(card);
+});
+}
+
+function saveJournal(){
+const input=document.getElementById("journalInput");
+const value=input.value.trim();
+
+if(!value){alert("ابتدا یادداشتت را بنویس.");return;}
+
+data.journals.unshift({
+text:value,
+date:new Date().toISOString()
+});
+
+saveData();
+input.value="";
+renderJournals();
+alert("یادداشت ذخیره شد.");
+}
+
+function renderJournals(){
+const container=document.getElementById("journalList");
+container.innerHTML="";
+
+if(!data.journals.length){
+container.textContent="هنوز یادداشتی ثبت نشده است.";
+return;
+}
+
+data.journals.forEach(item=>{
+const card=document.createElement("div");
+card.className="journal-card";
+
+const date=document.createElement("small");
+date.textContent=new Date(item.date).toLocaleString("fa-IR");
+
+const text=document.createElement("p");
+text.textContent=item.text;
+
+card.append(date,text);
+container.appendChild(card);
+});
+}
+
+function drawChart(){
+const canvas=document.getElementById("progressChart");
+const ctx=canvas.getContext("2d");
+const width=canvas.width;
+const height=canvas.height;
+
+ctx.clearRect(0,0,width,height);
+
+const values=tasks.map((_,i)=>data.days[i+1]?1:0);
+const bottom=height-35;
+const barWidth=15;
+const gap=11;
+
+ctx.strokeStyle="rgba(130,207,240,.15)";
+for(let i=0;i<=1;i++){
+const y=bottom-i*165;
+ctx.beginPath();
+ctx.moveTo(15,y);
+ctx.lineTo(width-10,y);
+ctx.stroke();
+}
+
+values.forEach((value,index)=>{
+const x=22+index*(barWidth+gap);
+const barHeight=value*165;
+ctx.fillStyle=value?"#C5A45B":"#82CFF0";
+ctx.beginPath();
+ctx.roundRect(x,bottom-barHeight,barWidth,barHeight,4);
+ctx.fill();
+});
+
+const total=values.reduce((a,b)=>a+b,0);
+document.getElementById("progressSummary").textContent=
+total.toLocaleString("fa-IR")+" فعالیت از ۲۱ فعالیت برنامه تکمیل شده است.";
+}
+
+function exportBackup(){
+const blob=new Blob(
+[JSON.stringify(data,null,2)],
+{type:"application/json"}
+);
+const url=URL.createObjectURL(blob);
+const link=document.createElement("a");
+link.href=url;
+link.download="CLUB369-backup.json";
+link.click();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function importBackup(){
+const file=document.getElementById("backupFile").files[0];
+if(!file){alert("ابتدا فایل پشتیبان را انتخاب کن.");return;}
+
+const reader=new FileReader();
+
+reader.onload=()=>{
+try{
+const imported=JSON.parse(reader.result);
+if(!imported||typeof imported!=="object"||
+!imported.sessions||!imported.days||
+!Array.isArray(imported.journals)){
+throw new Error("Invalid backup");
+}
+if(!confirm("اطلاعات فعلی جایگزین شود؟"))return;
+
+data={...defaults,...imported};
+saveData();
+renderJourney();
+renderJournals();
+alert("اطلاعات بازیابی شد.");
+}catch(e){
+alert("فایل پشتیبان معتبر نیست.");
+}
+};
+
+reader.readAsText(file);
+}
+
+updateDate();
+updateDashboard();
+renderJourney();
+renderJournals();
 </script>
 </body>
 </html>
