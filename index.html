@@ -5,254 +5,458 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#0b0e12">
-<title>CLUB369 | Personal Life System</title>
+<title>CLUB369 — Personal Life System</title>
+
 <style>
 :root{
- --bg:#0b0e12;--panel:#121820;--panel2:#18212b;--line:#283441;
- --blue:#82cff0;--green:#66764b;--gold:#c5a45b;--text:#edf2f5;
- --muted:#91a0ad;--red:#d87979;--radius:18px
+ --bg:#0b0e12;
+ --surface:#111820;
+ --surface2:#17212b;
+ --surface3:#202c37;
+ --blue:#82cff0;
+ --green:#66764b;
+ --gold:#c5a45b;
+ --text:#edf2f5;
+ --muted:#91a0ad;
+ --border:#2b3945;
+ --red:#d87979;
+ --radius:18px;
 }
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 80% 0%,#172432 0,transparent 35%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ background:
+ radial-gradient(ellipse at 85% 0%,#1b3040 0,transparent 35%),
+ radial-gradient(ellipse at 5% 90%,#1e291c 0,transparent 28%),
+ var(--bg);
+ color:var(--text);
+ font-family:Tahoma,Arial,sans-serif;
+ min-height:100vh;
+}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-.app{max-width:1250px;margin:auto;padding:16px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 4px 20px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+ outline:2px solid var(--blue);
+ outline-offset:2px;
+}
+.app{max-width:1300px;margin:auto;padding:16px}
+header{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;padding:12px 4px 20px;
+}
 .brand{display:flex;align-items:center;gap:12px}
-.logo{width:48px;height:48px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:20px;box-shadow:0 0 25px #c5a45b22}
-.brand h1{font-size:19px;letter-spacing:3px;margin:0}
-.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:5px}
-.top-date{font-size:11px;color:var(--muted);text-align:left}
-.motto{text-align:center;color:var(--gold);font-size:11px;letter-spacing:1px;margin:0 0 20px}
-.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:18px}
-.sidebar,.main{min-width:0}
-.sidebar{background:#10161d;border:1px solid var(--line);border-radius:var(--radius);padding:13px;height:max-content;position:sticky;top:12px}
-.nav-title{font-size:10px;color:var(--gold);padding:10px 9px;letter-spacing:2px}
+.logo{
+ width:52px;height:52px;border:1px solid var(--gold);
+ border-radius:50%;display:grid;place-items:center;
+ color:var(--gold);font-size:19px;letter-spacing:1px;
+ box-shadow:0 0 25px #c5a45b22,inset 0 0 18px #c5a45b12;
+}
+.brand h1{font-size:20px;letter-spacing:4px;margin:0}
+.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;margin-top:6px}
+.header-right{text-align:left}
+.header-date{font-size:11px;color:var(--muted)}
+.storage-state{font-size:10px;margin-top:7px;color:var(--green)}
+.storage-state.error{color:var(--red)}
+.motto{
+ text-align:center;color:var(--gold);font-size:10px;
+ letter-spacing:1px;margin:0 0 20px;
+}
+.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:17px}
+.sidebar{
+ background:#10161d;border:1px solid var(--border);
+ border-radius:var(--radius);padding:12px;
+ position:sticky;top:12px;height:max-content;
+}
+.nav-caption{font-size:10px;color:var(--gold);padding:10px;letter-spacing:2px}
 .nav{display:grid;gap:5px}
-.nav button{border:1px solid transparent;background:transparent;color:var(--muted);text-align:right;padding:11px 12px;border-radius:12px;font-size:12px;display:flex;gap:10px;align-items:center}
-.nav button:hover,.nav button.active{background:#1b2935;color:var(--blue);border-color:#334b5b}
-.nav .ico{width:20px;text-align:center;color:var(--gold)}
-.main{display:grid;gap:16px}
-.view{display:none;animation:fade .25s ease}
+.nav button{
+ border:1px solid transparent;background:transparent;
+ color:var(--muted);text-align:right;padding:11px 10px;
+ border-radius:11px;font-size:12px;display:flex;
+ gap:10px;align-items:center;width:100%;
+}
+.nav button:hover,.nav button.active{
+ background:#1b2935;color:var(--blue);border-color:#344b5a;
+}
+.nav-icon{width:20px;text-align:center;color:var(--gold);font-size:15px}
+.main{min-width:0}
+.view{display:none;animation:fade .2s ease}
 .view.active{display:block}
-@keyframes fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
-.page-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:3px 0 15px}
+@keyframes fade{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}
+.page-head{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;margin:3px 0 16px;
+}
 .page-head h2{font-size:19px;margin:0}
-.page-head p{font-size:11px;color:var(--muted);margin:7px 0 0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.card{background:linear-gradient(145deg,#151e27,#10161d);border:1px solid var(--line);border-radius:var(--radius);padding:17px;min-width:0}
+.page-head p{font-size:11px;color:var(--muted);margin:7px 0 0;line-height:1.8}
+.card{
+ background:linear-gradient(145deg,#151e27,#10161d);
+ border:1px solid var(--border);border-radius:var(--radius);
+ padding:17px;min-width:0;
+}
 .card h3{font-size:13px;margin:0 0 13px;color:var(--blue)}
 .card p{color:var(--muted);font-size:12px;line-height:1.9}
-.stat{font-size:27px;color:var(--gold);font-weight:bold;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hero{
+ padding:25px;background:
+ linear-gradient(115deg,#1d3040,#121a22 65%,#26301f);
+ border-color:#3a4b54;position:relative;overflow:hidden;
+}
+.hero:after{
+ content:"369";position:absolute;left:15px;top:0;
+ font-size:105px;color:#ffffff08;font-weight:bold;
+ pointer-events:none;
+}
+.hero h2{font-size:23px;margin:12px 0 8px}
+.hero p{max-width:520px}
+.tag{
+ display:inline-block;font-size:10px;color:var(--gold);
+ border:1px solid #665735;padding:5px 9px;border-radius:20px;
+}
+.stat{font-size:28px;color:var(--gold);font-weight:bold;margin:8px 0}
 .stat-label{font-size:11px;color:var(--muted)}
-.hero{padding:24px;background:linear-gradient(120deg,#1b2b38,#121a22 65%,#26301f);border-color:#3a4b54;position:relative;overflow:hidden}
-.hero:after{content:"369";position:absolute;left:15px;top:5px;font-size:90px;color:#ffffff08;font-weight:bold}
-.hero h2{font-size:23px;margin:0 0 8px}
-.hero p{max-width:500px}
-.progress{height:8px;background:#29333d;border-radius:20px;overflow:hidden;margin:12px 0}
-.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--blue));border-radius:20px;width:0;transition:width .3s}
-.btn{border:1px solid #405565;background:#1a2a36;color:var(--blue);padding:10px 14px;border-radius:11px;font-size:12px}
+.btn{
+ border:1px solid #405565;background:#1a2a36;
+ color:var(--blue);padding:10px 14px;border-radius:11px;
+ font-size:12px;transition:.15s;
+}
 .btn:hover{filter:brightness(1.2)}
 .btn.gold{background:#332d20;border-color:#806b3c;color:var(--gold)}
-.btn.danger{color:var(--red);border-color:#704343;background:#291c20}
-.btn.small{padding:7px 10px;font-size:11px}
+.btn.red{background:#291c20;border-color:#704343;color:var(--red)}
+.btn.small{padding:7px 10px;font-size:10px}
 .btn:disabled{opacity:.4;cursor:not-allowed}
-.field{display:grid;gap:7px;margin:12px 0}
-.field label{font-size:11px;color:var(--muted)}
-input,textarea,select{width:100%;background:#0d1319;border:1px solid #2c3945;border-radius:10px;padding:11px;color:var(--text);outline:none}
-input:focus,textarea:focus,select:focus{border-color:var(--blue)}
-textarea{min-height:90px;resize:vertical;line-height:1.8}
-input[type=range]{padding:0;accent-color:var(--blue)}
-input[type=checkbox]{width:auto;accent-color:var(--blue)}
 .row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
 .between{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.muted{color:var(--muted);font-size:11px}
-.item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #27313b;font-size:12px}
-.item:last-child{border:0}
-.item.done .item-name{text-decoration:line-through;color:var(--muted)}
-.item-name{overflow-wrap:anywhere}
-.tag{font-size:10px;color:var(--gold);border:1px solid #665735;padding:4px 8px;border-radius:20px}
+.field{display:grid;gap:7px;margin:12px 0}
+.field label{font-size:11px;color:var(--muted)}
+input,textarea,select{
+ width:100%;background:#0d1319;border:1px solid #2c3945;
+ border-radius:10px;padding:11px;color:var(--text);outline:none;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--blue)}
+textarea{min-height:90px;resize:vertical;line-height:1.9}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--blue)}
+input[type=range]{padding:0;accent-color:var(--blue)}
+input[type=color]{height:42px;padding:4px}
+.muted{color:var(--muted);font-size:11px;line-height:1.8}
+.progress{
+ height:8px;background:#29333d;border-radius:20px;
+ overflow:hidden;margin:12px 0;
+}
+.progress span{
+ display:block;height:100%;width:0;
+ background:linear-gradient(90deg,var(--green),var(--blue));
+ border-radius:20px;transition:width .25s;
+}
+.item{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;padding:12px 0;border-bottom:1px solid #27313b;
+ font-size:12px;
+}
+.item:last-child{border-bottom:0}
+.item-main{display:flex;align-items:center;gap:10px;min-width:0}
+.item-title{overflow-wrap:anywhere;line-height:1.8}
+.item.done .item-title{text-decoration:line-through;color:var(--muted)}
 .empty{color:var(--muted);font-size:12px;text-align:center;padding:22px}
 .day-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.day{border:1px solid var(--line);background:#111922;border-radius:10px;padding:10px 2px;text-align:center;font-size:11px;color:var(--muted)}
+.day{
+ border:1px solid var(--border);background:#111922;
+ border-radius:10px;padding:12px 2px;text-align:center;
+ font-size:11px;color:var(--muted);
+}
 .day.done{background:#263426;border-color:var(--green);color:#c6dda6}
 .day.today{border-color:var(--gold);color:var(--gold)}
-.bar-list{display:grid;gap:12px}
-.bar-row{display:grid;grid-template-columns:85px 1fr 30px;gap:8px;align-items:center;font-size:11px;color:var(--muted)}
+.bar-list{display:grid;gap:13px}
+.bar-row{
+ display:grid;grid-template-columns:80px minmax(0,1fr) 32px;
+ gap:9px;align-items:center;font-size:11px;color:var(--muted);
+}
 .bar{height:9px;background:#29343e;border-radius:20px;overflow:hidden}
 .bar span{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--blue))}
-.timer{font-size:52px;color:var(--gold);text-align:center;direction:ltr;font-variant-numeric:tabular-nums;padding:18px}
-.breath-circle{width:155px;height:155px;border:2px solid var(--blue);border-radius:50%;margin:20px auto;display:grid;place-items:center;color:var(--blue);box-shadow:0 0 35px #82cff022;animation:breathe 8s ease-in-out infinite}
+.timer{
+ font-size:54px;color:var(--gold);text-align:center;
+ direction:ltr;font-variant-numeric:tabular-nums;padding:18px;
+}
+.breath-circle{
+ width:155px;height:155px;border:2px solid var(--blue);
+ border-radius:50%;margin:22px auto;display:grid;place-items:center;
+ color:var(--blue);box-shadow:0 0 35px #82cff022;
+}
+.breath-circle.animate{animation:breathe 8s ease-in-out infinite}
 @keyframes breathe{0%,100%{transform:scale(.85)}50%{transform:scale(1.12)}}
-.badge{display:inline-block;padding:8px 10px;margin:4px;border:1px solid #6b5c38;color:var(--gold);border-radius:12px;font-size:11px}
+.badge{
+ display:inline-block;padding:8px 10px;margin:4px;
+ border:1px solid #6b5c38;color:var(--gold);
+ border-radius:12px;font-size:11px;
+}
 footer{text-align:center;color:#65717c;font-size:10px;padding:25px 0}
-.mobile-nav{display:none}
-@media(max-width:780px){
+hr{border:0;border-top:1px solid var(--border);margin:16px 0}
+@media(max-width:800px){
  .layout{grid-template-columns:1fr}
  .sidebar{position:static;padding:8px}
- .nav-title{display:none}
- .nav{display:flex;overflow:auto;gap:5px;padding:3px}
- .nav button{white-space:nowrap;padding:9px 10px;font-size:11px}
- .nav button .ico{width:auto}
- .grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nav-caption{display:none}
+ .nav{display:flex;overflow-x:auto;gap:5px;padding:3px}
+ .nav button{white-space:nowrap;width:auto;padding:9px 10px;font-size:11px}
+ .nav-icon{width:auto}
 }
-@media(max-width:480px){
- .app{padding:11px}
+@media(max-width:520px){
+ .app{padding:10px}
  .grid,.grid.three{grid-template-columns:1fr}
- .brand h1{font-size:16px}
- .top-date{font-size:10px}
+ .brand h1{font-size:17px}
+ .logo{width:45px;height:45px}
  .hero h2{font-size:19px}
  .card{padding:14px}
+ .page-head h2{font-size:17px}
+ .timer{font-size:45px}
 }
 </style>
 </head>
+
 <body>
 <div class="app">
+
 <header>
  <div class="brand">
   <div class="logo">369</div>
-  <div><h1>CLUB369</h1><small>PERSONAL LIFE SYSTEM</small></div>
+  <div>
+   <h1>CLUB369</h1>
+   <small>PERSONAL LIFE SYSTEM</small>
+  </div>
  </div>
- <div class="top-date" id="todayText"></div>
+ <div class="header-right">
+  <div class="header-date" id="headerDate">CLUB369</div>
+  <div class="storage-state" id="storageState">● آماده ذخیره‌سازی</div>
+ </div>
 </header>
+
 <p class="motto">In the name of god, in the memory of god, for god</p>
 
 <div class="layout">
+
 <aside class="sidebar">
- <div class="nav-title">COMMAND CENTER</div>
- <nav class="nav" id="navigation">
-  <button class="active" data-view="dashboard"><span class="ico">⌂</span>داشبورد</button>
-  <button data-view="practice"><span class="ico">✧</span>تمرین ۳۶۹</button>
-  <button data-view="journey"><span class="ico">◷</span>مسیر ۲۱ روزه</button>
-  <button data-view="goals"><span class="ico">◎</span>دفتر اهداف</button>
-  <button data-view="mood"><span class="ico">☼</span>حال روزانه</button>
-  <button data-view="journal"><span class="ico">✎</span>خاطرات و شکرگزاری</button>
-  <button data-view="analytics"><span class="ico">▥</span>تحلیل عملکرد</button>
-  <button data-view="vision"><span class="ico">◇</span>تابلوی آرزوها</button>
-  <button data-view="focus"><span class="ico">◉</span>اتاق تمرکز</button>
-  <button data-view="finance"><span class="ico">＄</span>مدیریت مالی</button>
-  <button data-view="habits"><span class="ico">✓</span>ردیاب عادت‌ها</button>
-  <button data-view="timeline"><span class="ico">⌁</span>خط زمانی زندگی</button>
-  <button data-view="calm"><span class="ico">≈</span>آرامش و تنفس</button>
-  <button data-view="growth"><span class="ico">♜</span>نقشه رشد</button>
-  <button data-view="settings"><span class="ico">⚙</span>تنظیمات و پشتیبان</button>
+ <div class="nav-caption">COMMAND CENTER</div>
+ <nav class="nav" id="nav">
+  <button class="active" data-page="dashboard"><span class="nav-icon">⌂</span>داشبورد</button>
+  <button data-page="practice"><span class="nav-icon">✧</span>تمرین ۳۶۹</button>
+  <button data-page="journey"><span class="nav-icon">◷</span>مسیر ۲۱ روزه</button>
+  <button data-page="goals"><span class="nav-icon">◎</span>دفتر اهداف</button>
+  <button data-page="mood"><span class="nav-icon">☼</span>حال روزانه</button>
+  <button data-page="journal"><span class="nav-icon">✎</span>خاطرات و شکرگزاری</button>
+  <button data-page="analytics"><span class="nav-icon">▥</span>تحلیل عملکرد</button>
+  <button data-page="vision"><span class="nav-icon">◇</span>تابلوی آرزوها</button>
+  <button data-page="focus"><span class="nav-icon">◉</span>اتاق تمرکز</button>
+  <button data-page="finance"><span class="nav-icon">＄</span>مدیریت مالی</button>
+  <button data-page="habits"><span class="nav-icon">✓</span>ردیاب عادت‌ها</button>
+  <button data-page="timeline"><span class="nav-icon">⌁</span>خط زمانی زندگی</button>
+  <button data-page="calm"><span class="nav-icon">≈</span>آرامش و تنفس</button>
+  <button data-page="growth"><span class="nav-icon">♜</span>نقشه رشد</button>
+  <button data-page="settings"><span class="nav-icon">⚙</span>تنظیمات و پشتیبان</button>
  </nav>
 </aside>
 
 <main class="main">
+
+<!-- DASHBOARD -->
 <section class="view active" id="dashboard">
  <div class="card hero">
-  <span class="tag">YOUR LIFE • YOUR SYSTEM</span>
+  <span class="tag">YOUR LIFE · YOUR SYSTEM</span>
   <h2>به دنیای CLUB369 خوش آمدی</h2>
   <p>هر روز یک قدم آگاهانه؛ هر قدم، نزدیک‌تر به نسخه‌ای که می‌خواهی از خودت بسازی.</p>
-  <div class="row"><button class="btn gold" data-go="practice">شروع تمرین امروز</button><button class="btn" data-go="journey">مشاهده مسیر ۲۱ روزه</button></div>
+  <div class="row">
+   <button class="btn gold" data-open="practice">شروع تمرین امروز</button>
+   <button class="btn" data-open="journey">مسیر ۲۱ روزه</button>
+  </div>
  </div>
+
  <div class="grid three" style="margin-top:13px">
   <div class="card"><div class="stat" id="dashPractice">۰/۱۸</div><div class="stat-label">تمرین‌های امروز</div></div>
   <div class="card"><div class="stat" id="dashGoals">۰</div><div class="stat-label">اهداف فعال</div></div>
   <div class="card"><div class="stat" id="dashHabits">۰</div><div class="stat-label">عادت‌های امروز</div></div>
  </div>
+
  <div class="grid" style="margin-top:13px">
-  <div class="card"><h3>پیشرفت امروز</h3><div class="progress"><span id="todayProgress"></span></div><div class="between"><span class="muted">تکمیل تمرین ۳۶۹</span><strong id="todayPercent">۰٪</strong></div></div>
-  <div class="card"><h3>یادآوری روز</h3><p>روی چیزی تمرکز کن که می‌توانی امروز تغییرش بدهی. استمرار، از انگیزه قدرتمندتر است.</p></div>
+  <div class="card">
+   <h3>پیشرفت امروز</h3>
+   <div class="progress"><span id="dashProgress"></span></div>
+   <div class="between"><span class="muted">تکمیل تمرین ۳۶۹</span><b id="dashPercent">۰٪</b></div>
+  </div>
+  <div class="card">
+   <h3>یادآوری روز</h3>
+   <p>روی چیزی تمرکز کن که امروز می‌توانی تغییرش بدهی. استمرار از انگیزه قدرتمندتر است.</p>
+  </div>
  </div>
- <div class="card" style="margin-top:13px"><h3>دسترسی سریع</h3><div class="row"><button class="btn small" data-go="mood">ثبت حال امروز</button><button class="btn small" data-go="journal">نوشتن شکرگزاری</button><button class="btn small" data-go="focus">شروع تمرکز</button><button class="btn small" data-go="habits">ثبت عادت‌ها</button></div></div>
+
+ <div class="card" style="margin-top:13px">
+  <h3>دسترسی سریع</h3>
+  <div class="row">
+   <button class="btn small" data-open="mood">ثبت حال امروز</button>
+   <button class="btn small" data-open="journal">دفتر شکرگزاری</button>
+   <button class="btn small" data-open="focus">اتاق تمرکز</button>
+   <button class="btn small" data-open="habits">عادت‌ها</button>
+  </div>
+ </div>
+
+ <div class="card" style="margin-top:13px">
+  <h3>آخرین وضعیت ذخیره‌سازی</h3>
+  <p id="dashStorage">اطلاعات در حافظه مرورگر ذخیره می‌شود.</p>
+ </div>
 </section>
 
+<!-- PRACTICE -->
 <section class="view" id="practice">
- <div class="page-head"><div><h2>تمرین ۳۶۹</h2><p>سه نوبت؛ صبح ۳ بار، ظهر ۶ بار، شب ۹ بار.</p></div><span class="tag" id="practiceDate"></span></div>
- <div class="grid">
-  <div class="card"><h3>☀ صبح | ۳ بار</h3><p>هدف یا نیت اصلی امروزت را بنویس.</p><div id="morningChecks"></div><div class="field"><label>متن تمرین صبح</label><textarea id="morningText" placeholder="من امروز با آگاهی و تمرکز..."></textarea></div></div>
-  <div class="card"><h3>◉ ظهر | ۶ بار</h3><p>هدفت را مرور کن و توجهت را بر آن برگردان.</p><div id="noonChecks"></div><div class="field"><label>متن تمرین ظهر</label><textarea id="noonText" placeholder="من در مسیر هدفم..."></textarea></div></div>
-  <div class="card"><h3>☾ شب | ۹ بار</h3><p>روزت را مرور کن و بابت قدم‌هایت قدردان باش.</p><div id="nightChecks"></div><div class="field"><label>متن تمرین شب</label><textarea id="nightText" placeholder="امروز بابت... سپاسگزارم"></textarea></div></div>
+ <div class="page-head">
+  <div><h2>تمرین ۳۶۹</h2><p>صبح ۳ بار، ظهر ۶ بار، شب ۹ بار.</p></div>
+  <span class="tag" id="practiceDate"></span>
  </div>
- <div class="card" style="margin-top:13px"><div class="between"><strong>پیشرفت تمرین</strong><strong id="practiceCount">۰ از ۱۸</strong></div><div class="progress"><span id="practiceProgress"></span></div></div>
+ <div class="grid">
+  <div class="card">
+   <h3>☀ صبح · ۳ بار</h3>
+   <p>هدف یا نیت اصلی امروزت را با تمرکز بنویس.</p>
+   <div id="morningChecks"></div>
+   <div class="field"><label>متن تمرین صبح</label><textarea id="morningText" placeholder="من امروز با آگاهی و تمرکز..."></textarea></div>
+  </div>
+  <div class="card">
+   <h3>◉ ظهر · ۶ بار</h3>
+   <p>هدفت را مرور کن و توجهت را به مسیر برگردان.</p>
+   <div id="noonChecks"></div>
+   <div class="field"><label>متن تمرین ظهر</label><textarea id="noonText" placeholder="من در مسیر هدفم..."></textarea></div>
+  </div>
+  <div class="card">
+   <h3>☾ شب · ۹ بار</h3>
+   <p>روزت را مرور کن و بابت قدم‌هایت قدردان باش.</p>
+   <div id="nightChecks"></div>
+   <div class="field"><label>متن تمرین شب</label><textarea id="nightText" placeholder="امروز بابت... سپاسگزارم"></textarea></div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:13px">
+  <div class="between"><b>پیشرفت امروز</b><b id="practiceCount">۰ از ۱۸</b></div>
+  <div class="progress"><span id="practiceProgress"></span></div>
+  <p class="muted">با تیک زدن هر مورد، پیشرفت به‌صورت خودکار ذخیره می‌شود.</p>
+ </div>
 </section>
 
+<!-- JOURNEY -->
 <section class="view" id="journey">
- <div class="page-head"><div><h2>مسیر ۲۱ روزه</h2><p>برای هر روز یک قدم کوچک ثبت کن.</p></div><span class="tag" id="journeyCount">روز ۱ از ۲۱</span></div>
- <div class="card"><div class="between"><h3>تقویم مسیر</h3><button class="btn small" id="resetJourney">شروع دوباره مسیر</button></div><div class="day-grid" id="journeyGrid"></div><p id="journeyInfo">برای ثبت انجام یک روز، روی خانه آن روز بزن.</p></div>
- <div class="card" style="margin-top:13px"><h3>تعهد امروز</h3><div class="field"><label>امروز چه قدمی برمی‌داری؟</label><textarea id="journeyNote" placeholder="قدم کوچک اما مهم امروز من..."></textarea></div></div>
+ <div class="page-head"><div><h2>مسیر ۲۱ روزه</h2><p>یک قدم کوچک در هر روز.</p></div><span class="tag" id="journeyCount">۰ از ۲۱</span></div>
+ <div class="card">
+  <div class="between"><h3>تقویم ۲۱ روزه</h3><button class="btn small" id="journeyReset">شروع دوباره</button></div>
+  <div class="day-grid" id="journeyGrid"></div>
+  <p class="muted">برای علامت‌گذاری، روی شماره هر روز بزن.</p>
+ </div>
+ <div class="card" style="margin-top:13px">
+  <h3>تعهد امروز</h3>
+  <div class="field"><label>امروز چه قدمی برمی‌داری؟</label><textarea id="journeyNote" placeholder="قدم کوچک اما مهم امروز من..."></textarea></div>
+  <button class="btn gold" id="saveJourneyNote">ذخیره تعهد امروز</button>
+ </div>
 </section>
 
+<!-- GOALS -->
 <section class="view" id="goals">
  <div class="page-head"><div><h2>دفتر اهداف</h2><p>خواسته‌ها را به قدم‌های روشن تبدیل کن.</p></div></div>
- <div class="card"><div class="field"><label>عنوان هدف</label><input id="goalInput" placeholder="مثلاً یادگیری زبان انگلیسی"></div><div class="field"><label>توضیحات یا قدم بعدی</label><input id="goalDetail" placeholder="اولین قدم من..."></div><button class="btn gold" id="addGoal">افزودن هدف</button></div>
+ <div class="card">
+  <div class="field"><label>عنوان هدف</label><input id="goalTitle" placeholder="مثلاً یادگیری زبان انگلیسی"></div>
+  <div class="field"><label>توضیحات یا قدم بعدی</label><textarea id="goalDetail" placeholder="اولین قدم من..."></textarea></div>
+  <button class="btn gold" id="goalAdd">افزودن هدف جدید</button>
+ </div>
  <div class="card" style="margin-top:13px"><h3>اهداف من</h3><div id="goalList"></div></div>
 </section>
 
+<!-- MOOD -->
 <section class="view" id="mood">
  <div class="page-head"><div><h2>حال روزانه</h2><p>بدون قضاوت، وضعیت امروزت را ثبت کن.</p></div></div>
  <div class="card">
-  <div class="field"><label>خلق‌وخو: <b id="moodVal">۵</b> از ۱۰</label><input type="range" min="1" max="10" id="moodRange" value="5"></div>
-  <div class="field"><label>انرژی: <b id="energyVal">۵</b> از ۱۰</label><input type="range" min="1" max="10" id="energyRange" value="5"></div>
-  <div class="field"><label>تمرکز: <b id="focusVal">۵</b> از ۱۰</label><input type="range" min="1" max="10" id="focusRange" value="5"></div>
+  <div class="field"><label>خلق‌وخو: <b id="moodValue">۵</b> از ۱۰</label><input type="range" min="1" max="10" value="5" id="moodRange"></div>
+  <div class="field"><label>انرژی: <b id="energyValue">۵</b> از ۱۰</label><input type="range" min="1" max="10" value="5" id="energyRange"></div>
+  <div class="field"><label>تمرکز: <b id="focusValue">۵</b> از ۱۰</label><input type="range" min="1" max="10" value="5" id="moodFocusRange"></div>
   <div class="field"><label>یادداشت امروز</label><textarea id="moodNote" placeholder="امروز چه چیزی روی حالت تأثیر گذاشت؟"></textarea></div>
-  <button class="btn gold" id="saveMood">ذخیره حال امروز</button>
+  <button class="btn gold" id="moodSave">ذخیره حال امروز</button>
  </div>
  <div class="card" style="margin-top:13px"><h3>ثبت‌های اخیر</h3><div id="moodHistory"></div></div>
 </section>
 
+<!-- JOURNAL -->
 <section class="view" id="journal">
  <div class="page-head"><div><h2>خاطرات و شکرگزاری</h2><p>لحظه‌ها و چیزهای ارزشمند زندگی را ثبت کن.</p></div></div>
- <div class="card"><div class="field"><label>امروز بابت چه چیزهایی سپاسگزاری؟</label><textarea id="gratitudeInput" placeholder="سه چیز که امروز بابتشان سپاسگزارم..."></textarea></div><div class="field"><label>یادداشت روزانه</label><textarea id="journalInput" placeholder="امروز چه گذشت؟ چه آموختم؟"></textarea></div><button class="btn gold" id="saveJournal">ثبت نوشته امروز</button></div>
+ <div class="card">
+  <div class="field"><label>امروز بابت چه چیزهایی سپاسگزاری؟</label><textarea id="gratitudeText" placeholder="سه چیز که امروز بابتشان سپاسگزارم..."></textarea></div>
+  <div class="field"><label>یادداشت روزانه</label><textarea id="journalText" placeholder="امروز چه گذشت؟ چه آموختم؟"></textarea></div>
+  <button class="btn gold" id="journalSave">ثبت نوشته امروز</button>
+ </div>
  <div class="card" style="margin-top:13px"><h3>دفتر نوشته‌ها</h3><div id="journalList"></div></div>
 </section>
 
+<!-- ANALYTICS -->
 <section class="view" id="analytics">
  <div class="page-head"><div><h2>تحلیل عملکرد</h2><p>نگاهی به روند ثبت‌ها و استمرار تو.</p></div></div>
  <div class="grid three">
-  <div class="card"><div class="stat" id="statDays">۰</div><div class="stat-label">روزهای ثبت‌شده</div></div>
-  <div class="card"><div class="stat" id="statEntries">۰</div><div class="stat-label">تمرین‌های تکمیل‌شده</div></div>
-  <div class="card"><div class="stat" id="statJournal">۰</div><div class="stat-label">نوشته‌های ثبت‌شده</div></div>
+  <div class="card"><div class="stat" id="analyticsDays">۰</div><div class="stat-label">روزهای ثبت حال</div></div>
+  <div class="card"><div class="stat" id="analyticsPractice">۰</div><div class="stat-label">تمرین‌های تکمیل‌شده</div></div>
+  <div class="card"><div class="stat" id="analyticsJournal">۰</div><div class="stat-label">نوشته‌های ثبت‌شده</div></div>
  </div>
- <div class="card" style="margin-top:13px"><h3>تکمیل تمرین ۳۶۹ در ۷ روز اخیر</h3><div class="bar-list" id="practiceChart"></div></div>
- <div class="card" style="margin-top:13px"><h3>میانگین حال روزانه</h3><div id="moodChart" class="bar-list"></div></div>
+ <div class="card" style="margin-top:13px"><h3>تمرین ۳۶۹ · هفت روز اخیر</h3><div class="bar-list" id="practiceChart"></div></div>
+ <div class="card" style="margin-top:13px"><h3>میانگین حال روزانه</h3><div class="bar-list" id="moodChart"></div></div>
 </section>
 
+<!-- VISION -->
 <section class="view" id="vision">
  <div class="page-head"><div><h2>Vision Board</h2><p>تصویر و جمله‌ای از آینده‌ای که می‌خواهی بسازی.</p></div></div>
- <div class="card"><div class="field"><label>عنوان آرزو یا تصویر ذهنی</label><input id="visionTitle" placeholder="خانه رؤیایی من"></div><div class="field"><label>لینک تصویر (اختیاری)</label><input id="visionUrl" placeholder="https://..."></div><div class="field"><label>چرا این موضوع برایت مهم است؟</label><textarea id="visionDesc"></textarea></div><button class="btn gold" id="addVision">افزودن به تابلو</button></div>
+ <div class="card">
+  <div class="field"><label>عنوان آرزو</label><input id="visionTitle" placeholder="خانه رؤیایی من"></div>
+  <div class="field"><label>لینک تصویر (اختیاری)</label><input id="visionUrl" placeholder="https://..."></div>
+  <div class="field"><label>چرا این موضوع برایت مهم است؟</label><textarea id="visionDescription"></textarea></div>
+  <button class="btn gold" id="visionAdd">افزودن به تابلو</button>
+ </div>
  <div class="grid" id="visionList" style="margin-top:13px"></div>
 </section>
 
+<!-- FOCUS -->
 <section class="view" id="focus">
  <div class="page-head"><div><h2>اتاق تمرکز</h2><p>یک کار، یک بازه زمانی، بدون حواس‌پرتی.</p></div></div>
- <div class="card"><div class="field"><label>موضوع تمرکز</label><input id="focusTask" placeholder="روی چه کاری تمرکز می‌کنی؟"></div><div class="field"><label>مدت زمان (دقیقه)</label><input id="focusMinutes" type="number" min="1" max="180" value="25"></div><div class="timer" id="timerDisplay">25:00</div><div class="row" style="justify-content:center"><button class="btn gold" id="timerStart">شروع</button><button class="btn" id="timerPause">توقف</button><button class="btn danger" id="timerReset">بازنشانی</button></div><p class="muted" id="timerStatus" style="text-align:center">برای شروع آماده‌ای؟</p></div>
+ <div class="card">
+  <div class="field"><label>موضوع تمرکز</label><input id="focusTask" placeholder="روی چه کاری تمرکز می‌کنی؟"></div>
+  <div class="field"><label>مدت زمان (دقیقه)</label><input id="focusMinutes" type="number" min="1" max="180" value="25"></div>
+  <div class="timer" id="timerDisplay">25:00</div>
+  <div class="row" style="justify-content:center">
+   <button class="btn gold" id="timerStart">شروع</button>
+   <button class="btn" id="timerPause">توقف</button>
+   <button class="btn red" id="timerReset">بازنشانی</button>
+  </div>
+  <p class="muted" id="timerStatus" style="text-align:center">برای شروع آماده‌ای؟</p>
+ </div>
  <div class="card" style="margin-top:13px"><h3>جلسات تمرکز تکمیل‌شده</h3><div class="stat" id="focusSessions">۰</div></div>
 </section>
 
+<!-- FINANCE -->
 <section class="view" id="finance">
  <div class="page-head"><div><h2>مدیریت مالی شخصی</h2><p>ورودی‌ها و خروجی‌های مالی را ثبت کن.</p></div></div>
- <div class="grid three"><div class="card"><div class="stat" id="incomeTotal">۰</div><div class="stat-label">مجموع درآمد</div></div><div class="card"><div class="stat" id="expenseTotal">۰</div><div class="stat-label">مجموع هزینه</div></div><div class="card"><div class="stat" id="balanceTotal">۰</div><div class="stat-label">مانده</div></div></div>
- <div class="card" style="margin-top:13px"><div class="field"><label>شرح تراکنش</label><input id="financeTitle" placeholder="مثلاً حقوق یا خرید"></div><div class="field"><label>مبلغ</label><input id="financeAmount" type="number" min="0" placeholder="مبلغ به تومان"></div><div class="field"><label>نوع</label><select id="financeType"><option value="income">درآمد</option><option value="expense">هزینه</option></select></div><button class="btn gold" id="addFinance">ثبت تراکنش</button></div>
+ <div class="grid three">
+  <div class="card"><div class="stat" id="incomeTotal">۰</div><div class="stat-label">درآمد</div></div>
+  <div class="card"><div class="stat" id="expenseTotal">۰</div><div class="stat-label">هزینه</div></div>
+  <div class="card"><div class="stat" id="balanceTotal">۰</div><div class="stat-label">مانده</div></div>
+ </div>
+ <div class="card" style="margin-top:13px">
+  <div class="field"><label>شرح تراکنش</label><input id="financeTitle" placeholder="مثلاً حقوق یا خرید"></div>
+  <div class="field"><label>مبلغ به تومان</label><input id="financeAmount" type="number" min="1" placeholder="مبلغ"></div>
+  <div class="field"><label>نوع تراکنش</label><select id="financeType"><option value="income">درآمد</option><option value="expense">هزینه</option></select></div>
+  <button class="btn gold" id="financeAdd">ثبت تراکنش</button>
+ </div>
  <div class="card" style="margin-top:13px"><h3>تراکنش‌ها</h3><div id="financeList"></div></div>
 </section>
 
+<!-- HABITS -->
 <section class="view" id="habits">
  <div class="page-head"><div><h2>ردیاب عادت‌ها</h2><p>عادت‌های کوچک، تغییرهای بزرگ.</p></div></div>
- <div class="card"><div class="field"><label>نام عادت جدید</label><input id="habitInput" placeholder="مثلاً مطالعه ۲۰ دقیقه"></div><button class="btn gold" id="addHabit">افزودن عادت</button></div>
+ <div class="card">
+  <div class="field"><label>نام عادت جدید</label><input id="habitTitle" placeholder="مثلاً مطالعه ۲۰ دقیقه"></div>
+  <button class="btn gold" id="habitAdd">افزودن عادت</button>
+ </div>
  <div class="card" style="margin-top:13px"><h3>عادت‌های من · امروز</h3><div id="habitList"></div></div>
 </section>
 
+<!-- TIMELINE -->
 <section class="view" id="timeline">
  <div class="page-head"><div><h2>خط زمانی زندگی</h2><p>اتفاق‌ها، نقطه‌عطف‌ها و تجربه‌های مهم.</p></div></div>
- <div class="card"><div class="field"><label>عنوان اتفاق</label><input id="timeTitle" placeholder="یک اتفاق مهم"></div><div class="field"><label>تاریخ</label><input id="timeDate" type="date"></div><div class="field"><label>توضیحات</label><textarea id="timeDesc"></textarea></div><button class="btn gold" id="addTimeline">ثبت در خط زمانی</button></div>
- <div class="card" style="margin-top:13px"><h3>رویدادهای زندگی</h3><div id="timelineList"></div></div>
-</section>
-
-<section class="view" id="calm">
- <div class="page-head"><div><h2>آرامش و تنفس</h2><p>چند لحظه مکث و توجه به نفس.</p></div></div>
- <div class="card" style="text-align:center"><div class="breath-circle" id="breathCircle">آماده‌ای؟</div><h3 id="breathText">برای شروع، دکمه را بزن</h3><p>الگوی ساده: ۴ ثانیه دم، ۴ ثانیه بازدم. بدون فشار و در حد راحتی خودت.</p><button class="btn gold" id="breathStart">شروع تمرین</button><button class="btn" id="breathStop">توقف</button></div>
-</section>
-
-<section class="view" id="growth">
- <div class="page-head"><div><h2>نقشه رشد شخصی</h2><p>رشد تو از استمرار قدم‌های کوچک ساخته می‌شود.</p></div></div>
- <div class="card"><h3>سطح فعلی</h3><div class="stat" id="growthLevel">سطح ۱ · آغازگر</div><p id="growthPoints">۰ امتیاز رشد</p><div class="progress"><span id="growthProgress"></span></div><p class="muted">با تکمیل تمرین‌ها، عادت‌ها و ثبت روزانه امتیاز جمع کن.</p></div>
- <div class="card" style="margin-top:13px"><h3>نشان‌های تو</h3><div id="badges"></div></div>
-</section>
-
-<section class="view" id="settings">
- <div class="page-head"><div><h2>تنظیمات و پشتیبان</h2><p>اطلاعاتت روی همین مرورگر ذخیره می‌شود.</p></div></div>
- <div class="card"><h3>پشتیبان‌گیری</h3><p>برای نگهداری امن اطلاعات، هر چند وقت یک‌بار فایل پشتیبان بگیر.</p><div class="row"><button class="btn gold" id="exportData">دریافت فایل پشتیبان</button><label class="btn" for="importFile">بازیابی فایل</label><input id="importFile" type="file" accept=".json,application/json" hidden></div></div>
+ <div class="card">
+  <div class="field"><label>عنوان اتفاق</label><input id="timelineTitle" placeholder="یک ات
