@@ -1,649 +1,138 @@
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B0E12">
-<title>CLUB369 | باشگاه رشد شخصی</title>
-
+<title>CLUB369 — Personal Growth System</title>
 <style>
-:root{
---bg:#0B0E12;
---panel:#131922;
---panel2:#19232D;
---sky:#82CFF0;
---leaf:#66764B;
---gold:#C5A45B;
---text:#F2F5F7;
---muted:#91A0AC;
---line:rgba(130,207,240,.16);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-background:
-radial-gradient(ellipse at 85% 0%,#82CFF015,transparent 40%),
-radial-gradient(ellipse at 0% 80%,#66764b18,transparent 35%),
-var(--bg);
-color:var(--text);
-font-family:Tahoma,Arial,sans-serif;
-line-height:1.8;
-min-height:100vh;
-}
-button,input,textarea{font:inherit}
-button{cursor:pointer}
-.app{max-width:1400px;margin:auto;padding:18px}
-header{
-display:flex;align-items:center;justify-content:space-between;
-padding:16px 20px;background:var(--panel);
-border:1px solid var(--line);border-radius:20px;
-margin-bottom:22px;gap:12px;
-}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{
-width:54px;height:54px;display:grid;place-items:center;
-border:1px solid var(--gold);border-radius:17px;
-background:linear-gradient(145deg,#233846,#0B0E12);
-color:var(--sky);font-size:21px;font-weight:bold;
-box-shadow:0 0 24px #82cff022;
-}
-.brand h1{font-size:21px;letter-spacing:2px}
-.brand small{font-size:10px;color:var(--muted)}
-.date{font-size:12px;color:var(--muted)}
-.hero{
-padding:35px;border:1px solid var(--line);
-border-radius:25px;margin-bottom:22px;
-background:linear-gradient(120deg,#82cff018,transparent 55%),
-linear-gradient(300deg,#66764b22,transparent 55%),var(--panel);
-position:relative;overflow:hidden;
-}
-.hero:after{
-content:"369";position:absolute;left:22px;top:-10px;
-font-size:105px;font-weight:900;color:#82cff008;
-}
-.eyebrow{color:var(--gold);font-size:12px;letter-spacing:3px}
-.hero h2{font-size:clamp(25px,5vw,38px);margin:8px 0}
-.hero h2 span{color:var(--sky)}
-.hero p{color:var(--muted);font-size:13px;max-width:650px}
-.stats{
-display:grid;grid-template-columns:repeat(4,1fr);
-gap:12px;margin-bottom:25px;
-}
-.stat{
-padding:18px;background:var(--panel);
-border:1px solid var(--line);border-radius:17px;
-}
-.stat .symbol{color:var(--sky);font-size:21px}
-.stat strong{display:block;font-size:26px;margin:5px 0}
-.stat small{color:var(--muted);font-size:11px}
-.heading{
-display:flex;align-items:center;justify-content:space-between;
-margin:26px 0 14px;
-}
-.heading h3{font-size:17px}
-.heading span{font-size:10px;color:var(--muted)}
-.menu{
-display:grid;grid-template-columns:repeat(3,1fr);
-gap:11px;margin-bottom:25px;
-}
-.menu button{
-text-align:right;background:var(--panel);
-color:var(--text);border:1px solid var(--line);
-padding:16px;border-radius:15px;transition:.2s;
-}
-.menu button:hover{border-color:var(--sky);transform:translateY(-2px)}
-.ico{display:block;font-size:23px;color:var(--sky)}
-.menu strong{display:block;font-size:13px}
-.menu small{color:var(--muted);font-size:10px}
-.panel{
-background:var(--panel);border:1px solid var(--line);
-border-radius:19px;padding:21px;margin-bottom:16px;
-min-width:0;
-}
-.panel h3{font-size:17px;margin-bottom:5px}
-.muted{font-size:12px;color:var(--muted);margin-bottom:15px}
-.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
-textarea,input{
-width:100%;background:#0D131A;color:var(--text);
-border:1px solid var(--line);border-radius:12px;
-padding:13px;outline:none;
-}
-textarea{min-height:100px;resize:vertical}
-textarea:focus,input:focus{border-color:var(--sky)}
-.primary{
-border:0;background:linear-gradient(110deg,#82CFF0,#5CA8CA);
-color:#07121A;font-weight:bold;padding:11px 17px;
-border-radius:11px;margin-top:10px;
-}
-.secondary{
-background:#1B2933;color:var(--sky);
-border:1px solid var(--line);border-radius:11px;
-padding:10px 15px;
-}
-.gold-button{
-background:linear-gradient(110deg,#C5A45B,#92733B);
-color:#17130A;border:0;border-radius:11px;padding:11px 16px;
-}
-.session-list{display:grid;gap:10px;margin-top:17px}
-.session{
-display:flex;align-items:center;justify-content:space-between;
-gap:10px;background:#101720;border:1px solid var(--line);
-border-radius:13px;padding:13px;
-}
-.session strong{font-size:13px;display:block}
-.session small{color:var(--muted);font-size:10px}
-.progress-track{
-height:9px;background:#29343E;border-radius:20px;
-overflow:hidden;margin:12px 0;
-}
-.progress-fill{
-height:100%;width:0%;
-background:linear-gradient(90deg,var(--leaf),var(--sky));
-transition:width .3s;
-}
-.page[hidden]{display:none!important}
-.page{animation:appear .3s ease}
-@keyframes appear{
-from{opacity:0;transform:translateY(7px)}
-to{opacity:1;transform:translateY(0)}
-}
-.day-grid{
-display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
-}
-.day-card{
-background:#101720;border:1px solid var(--line);
-border-radius:13px;padding:12px;
-}
-.day-card strong{color:var(--sky);font-size:13px}
-.day-card p{font-size:11px;color:var(--muted);margin:8px 0}
-.day-card input{width:auto;accent-color:var(--sky)}
-.journal-card{
-background:#101720;border:1px solid var(--line);
-border-radius:13px;padding:14px;margin-top:10px;
-}
-.journal-card small{color:var(--gold)}
-.journal-card p{white-space:pre-wrap;font-size:13px;margin-top:8px}
-.bottom-nav{display:none}
-footer{text-align:center;color:#657482;font-size:10px;padding:30px}
-@media(max-width:850px){
-.stats{grid-template-columns:repeat(2,1fr)}
-.grid{grid-template-columns:1fr}
-}
-@media(max-width:550px){
-.app{padding:11px;padding-bottom:85px}
-header{padding:12px}
-.brand h1{font-size:17px}
-.date{display:none}
-.hero{padding:25px 19px}
-.menu{grid-template-columns:repeat(2,1fr);gap:9px}
-.menu button{padding:13px}
-.panel{padding:15px}
-.bottom-nav{
-display:flex;position:fixed;bottom:0;right:0;left:0;
-z-index:20;justify-content:space-around;
-padding:10px 3px calc(10px + env(safe-area-inset-bottom));
-background:#0B0E12F5;border-top:1px solid var(--line);
-}
-.bottom-nav button{background:none;border:0;color:var(--muted);font-size:10px}
-.bottom-nav span{display:block;font-size:19px}
-}
+:root{--bg:#0B0E12;--panel:#121820;--line:#263542;--blue:#82CFF0;--green:#66764B;--gold:#C5A45B;--text:#edf4f7;--muted:#91a2ad;--danger:#d77d78;--radius:20px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#1d3441 0,transparent 38%),radial-gradient(ellipse at -10% 70%,#1b281d 0,transparent 34%),var(--bg);color:var(--text);font-family:Tahoma,"Segoe UI",sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.shell{max-width:1180px;margin:auto;padding:18px 16px 100px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border:1px solid #6b9eb1;border-radius:16px;display:grid;place-items:center;color:var(--blue);font-size:20px;box-shadow:0 0 25px #82cff022,inset 0 0 18px #82cff018;position:relative}.logo:after{content:"";position:absolute;inset:6px;border:1px solid #c5a45b66;border-radius:50%}.brand h1{font-size:19px;letter-spacing:3px;margin:0}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.5px;margin-top:4px;direction:ltr;text-align:right}.top-actions{display:flex;gap:8px}.iconbtn,.btn{border:1px solid var(--line);background:#121b23;color:var(--text);padding:10px 13px;border-radius:12px}.btn.primary{background:linear-gradient(135deg,#82cff0,#4e879f);color:#071219;border:0;font-weight:bold}.btn.gold{border-color:#806b3c;color:var(--gold)}.btn.danger{color:var(--danger)}
+.hero{border:1px solid #355061;background:linear-gradient(125deg,#14232d,#111820 58%,#1a211b);border-radius:26px;padding:22px;position:relative;overflow:hidden;margin-bottom:18px}.hero:after{content:"369";position:absolute;left:14px;bottom:-35px;font-size:110px;font-weight:900;color:#82cff009;letter-spacing:-8px;pointer-events:none}.motto{font-size:11px;color:var(--gold);letter-spacing:1px;direction:ltr;text-align:right}.hero h2{font-size:25px;margin:13px 0 8px}.hero p{color:#b4c3cb;font-size:13px;line-height:1.9;margin:0;max-width:680px}.hero-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.stat{background:#0b1118a8;border:1px solid #314653;border-radius:14px;padding:10px 14px;min-width:105px}.stat b{display:block;color:var(--blue);font-size:20px}.stat span{font-size:10px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:16px}.nav{background:#10171eaa;border:1px solid var(--line);border-radius:20px;padding:10px;height:max-content;position:sticky;top:12px}.nav button{display:flex;width:100%;align-items:center;gap:10px;text-align:right;background:transparent;color:#aab8c0;border:0;padding:11px 12px;border-radius:12px;font-size:12px}.nav button.active,.nav button:hover{background:#1b2b35;color:var(--blue)}.nav .group{font-size:9px;color:#71838e;padding:12px 12px 5px}
+.content{min-width:0}.section{display:none}.section.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:2px 0 14px}.section-head h2{font-size:19px;margin:0}.section-head p{font-size:11px;color:var(--muted);margin:5px 0 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:linear-gradient(145deg,#151e27,#10171e);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-width:0}.card h3{font-size:14px;margin:0 0 12px}.muted{color:var(--muted);font-size:11px;line-height:1.8}.big{font-size:30px;color:var(--blue);font-weight:bold}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.field{width:100%;background:#0c1319;border:1px solid #2b3b47;border-radius:11px;color:var(--text);padding:11px;outline:none;margin:5px 0 10px}.field:focus{border-color:var(--blue)}textarea.field{min-height:90px;resize:vertical}.actions{display:flex;gap:8px;flex-wrap:wrap}.progress{height:8px;background:#25323b;border-radius:20px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--blue));border-radius:20px}.checkline{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #26323b;font-size:12px}.checkline input{accent-color:var(--blue);width:17px;height:17px}.item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #26323b;font-size:12px}.item:last-child{border:0}.pill{font-size:10px;border:1px solid #3a5664;color:var(--blue);padding:5px 8px;border-radius:30px}.empty{color:#71838e;text-align:center;padding:24px 8px;font-size:12px}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{border:1px solid var(--line);border-radius:10px;padding:9px 2px;text-align:center;font-size:11px;background:#101820;color:var(--text)}.day.done{border-color:#66764b;background:#20291d;color:#d4e4b7}.metric{display:flex;align-items:center;gap:12px;margin:12px 0}.metric label{width:70px;font-size:11px;color:var(--muted)}.metric input{flex:1;accent-color:var(--blue)}.metric b{width:25px;text-align:left;color:var(--blue);font-size:12px}.chart{width:100%;height:160px;background:#0d141a;border:1px solid #263640;border-radius:14px;padding:8px}.chart svg{width:100%;height:100%}.bottom{display:none}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#d7eff8;color:#0b151b;padding:10px 16px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:20}.toast.show{opacity:1}.footer{text-align:center;color:#60717b;font-size:9px;margin:25px 0 0;direction:ltr}
+@media(max-width:760px){.shell{padding:12px 12px 92px}.layout{display:block}.nav{display:none}.bottom{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:10;background:#0d141bee;border-top:1px solid #2a3b46;overflow:auto;padding:7px 5px calc(7px + env(safe-area-inset-bottom));gap:4px}.bottom button{flex:1;min-width:58px;background:transparent;border:0;color:#91a2ad;font-size:9px;padding:7px 2px;border-radius:10px}.bottom button.active{color:var(--blue);background:#1b2b35}.bottom span{display:block;font-size:17px;margin-bottom:3px}.grid{grid-template-columns:1fr}.hero{padding:18px}.hero h2{font-size:21px}.top-actions .wide{display:none}.section-head{align-items:flex-start}.days{gap:4px}.day{padding:8px 1px;font-size:10px}}
 </style>
 </head>
-
 <body>
-<div class="app">
-
-<header>
-<div class="brand">
-<div class="logo">369</div>
-<div>
-<h1>CLUB369</h1>
-<small>THE ART OF PERSONAL GROWTH</small>
-</div>
-</div>
-<div class="date" id="todayDate"></div>
+<div class="shell">
+<header class="top">
+ <div class="brand"><div class="logo">369</div><div><h1>CLUB369</h1><small>PERSONAL GROWTH SYSTEM</small></div></div>
+ <div class="top-actions"><button class="iconbtn wide" onclick="exportData()">پشتیبان‌گیری</button><button class="iconbtn" onclick="showSection('settings')">⚙</button></div>
 </header>
-
 <section class="hero">
-<div class="eyebrow">IN THE NAME OF GOD</div>
-<h2>به دنیای <span>۳۶۹</span> خوش آمدی</h2>
-<p>هر روز فرصتی تازه برای تمرکز، نظم و ساختن نسخه بهتر خودت است. قدم‌های کوچک امروز، مسیر فردای تو را می‌سازند.</p>
+ <div class="motto">In the name of god, in the memory of god, for god</div>
+ <h2>فرماندهی زندگی تو</h2>
+ <p>هر روز یک قدم آگاهانه؛ تمرکز، نظم و رشد. اینجا فضای شخصی تو برای ساختن نسخه‌ای قدرتمندتر از خودت است.</p>
+ <div class="hero-stats">
+  <div class="stat"><b id="streak">۰</b><span>روزهای پیوسته</span></div>
+  <div class="stat"><b id="doneToday">۰/۱۸</b><span>تمرین امروز</span></div>
+  <div class="stat"><b id="level">۱</b><span>سطح رشد</span></div>
+ </div>
 </section>
-
-<section class="stats">
-<div class="stat"><div class="symbol">✦</div><strong id="statDays">۰</strong><small>روزهای فعالیت</small></div>
-<div class="stat"><div class="symbol">◎</div><strong id="statSessions">۰</strong><small>تمرین‌های انجام‌شده</small></div>
-<div class="stat"><div class="symbol">♧</div><strong id="statTasks">۰</strong><small>فعالیت‌های تکمیل‌شده</small></div>
-<div class="stat"><div class="symbol">♛</div><strong id="statLevel">۱</strong><small>سطح باشگاه</small></div>
+<div class="layout">
+<aside class="nav" id="sideNav">
+ <div class="group">مرکز فرماندهی</div>
+ <button class="active" data-page="dashboard">⌂　داشبورد</button>
+ <button data-page="practice">◈　تمرین ۳۶۹</button>
+ <button data-page="journey">▦　مسیر ۲۱ روزه</button>
+ <div class="group">خودشناسی و طراحی زندگی</div>
+ <button data-page="goals">◎　دفتر اهداف</button><button data-page="mood">☼　حال روزانه</button><button data-page="journal">✎　خاطرات و شکرگزاری</button><button data-page="vision">✧　تابلوی آرزوها</button><button data-page="timeline">⌁　خط زمانی زندگی</button>
+ <div class="group">عملکرد و تندرستی</div>
+ <button data-page="analytics">▥　تحلیل عملکرد</button><button data-page="focus">◷　اتاق تمرکز</button><button data-page="finance">＄　مدیریت مالی</button><button data-page="habits">✓　ردیاب عادت‌ها</button><button data-page="calm">≈　آرامش و تنفس</button><button data-page="growth">♜　نقشه رشد</button>
+ <div class="group">سیستم</div><button data-page="settings">⚙　تنظیمات و پشتیبان</button>
+</aside>
+<main class="content">
+<section class="section active" id="dashboard">
+ <div class="section-head"><div><h2>داشبورد امروز</h2><p id="todayText">روز تازه، فرصت تازه</p></div><span class="pill">CLUB369 / 01</span></div>
+ <div class="grid">
+  <div class="card"><h3>پیشرفت تمرین ۳۶۹</h3><div class="row"><span class="big" id="dashPercent">۰٪</span><span class="muted">هدف روزانه</span></div><div class="progress"><span id="dashBar" style="width:0%"></span></div><button class="btn primary" onclick="showSection('practice')">ادامه تمرین</button></div>
+  <div class="card"><h3>نیت امروز من</h3><textarea class="field" id="intention" placeholder="امروز می‌خواهم روی چه چیزی تمرکز کنم؟"></textarea><button class="btn" onclick="saveField('intention')">ذخیره نیت</button></div>
+  <div class="card"><h3>یک قدم مهم امروز</h3><input class="field" id="oneStep" placeholder="مهم‌ترین اقدام امروز..."><button class="btn" onclick="saveField('oneStep')">ثبت اقدام</button></div>
+  <div class="card"><h3>یادآوری مسیر</h3><p class="muted">ثبات از شدت مهم‌تر است. لازم نیست کامل باشی؛ فقط امروز را رها نکن.</p><div class="row"><span class="pill">۳۶۹</span><span class="muted">نظم · آگاهی · استمرار</span></div></div>
+ </div>
+ <div class="card" style="margin-top:12px"><h3>نمای کلی بخش‌ها</h3><div class="grid">
+  <div class="item"><span>اهداف فعال</span><b id="goalCount">۰</b></div><div class="item"><span>عادت‌های امروز</span><b id="habitCount">۰</b></div><div class="item"><span>یادداشت‌ها</span><b id="journalCount">۰</b></div><div class="item"><span>روزهای ثبت حال</span><b id="moodCount">۰</b></div>
+ </div></div>
 </section>
-
-<div class="heading">
-<h3>فضای شخصی تو</h3>
-<span>YOUR PERSONAL SPACE</span>
-</div>
-
-<nav class="menu">
-<button onclick="showSection('dashboard')"><span class="ico">⌂</span><strong>داشبورد</strong><small>نمای کلی پیشرفت</small></button>
-<button onclick="showSection('practice')"><span class="ico">✧</span><strong>تمرین ۳۶۹</strong><small>صبح، ظهر و شب</small></button>
-<button onclick="showSection('journey')"><span class="ico">◷</span><strong>مسیر ۲۱ روزه</strong><small>برنامه رشد روزانه</small></button>
-<button onclick="showSection('notes')"><span class="ico">▤</span><strong>دفتر نیت‌ها</strong><small>یادداشت‌های شخصی</small></button>
-<button onclick="showSection('progress')"><span class="ico">⌁</span><strong>نمودار پیشرفت</strong><small>بررسی عملکرد</small></button>
-<button onclick="showSection('settings')"><span class="ico">⚙</span><strong>تنظیمات</strong><small>مدیریت اطلاعات</small></button>
+<section class="section" id="practice">
+ <div class="section-head"><div><h2>تمرین ۳۶۹</h2><p>صبح ۳ بار · ظهر ۶ بار · شب ۹ بار</p></div><span class="pill" id="practiceDate"></span></div>
+ <div class="grid">
+  <div class="card"><h3>صبح — ۳ بار</h3><p class="muted">جمله‌ی هدف خود را با حضور ذهن بنویس.</p><textarea class="field" id="morningText" placeholder="من بابت ... سپاسگزارم و به سوی ... حرکت می‌کنم."></textarea><div id="morningChecks"></div></div>
+  <div class="card"><h3>ظهر — ۶ بار</h3><p class="muted">هدفت را مرور کن و دوباره به مسیر برگرد.</p><textarea class="field" id="noonText" placeholder="هدف من ... است و امروز ..."></textarea><div id="noonChecks"></div></div>
+  <div class="card"><h3>شب — ۹ بار</h3><p class="muted">روز را با آرامش مرور و بابت قدم‌ها قدردانی کن.</p><textarea class="field" id="nightText" placeholder="امروز آموختم ... و فردا ..."></textarea><div id="nightChecks"></div></div>
+  <div class="card"><h3>یادداشت تمرین</h3><p class="muted">هر بار که تیک می‌زنی، پیشرفت همان روز ذخیره می‌شود.</p><div class="big" id="practiceCount">۰ / ۱۸</div><div class="progress"><span id="practiceBar" style="width:0%"></span></div><button class="btn gold" onclick="resetPractice()">شروع دوباره امروز</button></div>
+ </div>
+</section>
+<section class="section" id="journey">
+ <div class="section-head"><div><h2>مسیر ۲۱ روزه</h2><p>ساختن استمرار، یک روز در هر خانه</p></div><span class="pill" id="journeyProgress">۰ از ۲۱</span></div>
+ <div class="card"><div class="days" id="daysGrid"></div><p class="muted">برای علامت‌گذاری هر روز روی خانه آن بزن. وضعیت روزها روی همین دستگاه ذخیره می‌شود.</p></div>
+ <div class="card" style="margin-top:12px"><h3>تعهد ۲۱ روزه</h3><textarea class="field" id="commitment" placeholder="در این ۲۱ روز متعهد می‌شوم که..."></textarea><button class="btn" onclick="saveField('commitment')">ذخیره تعهد</button></div>
+</section>
+<section class="section" id="goals">
+ <div class="section-head"><div><h2>دفتر اهداف</h2><p>هدف‌ها را روشن کن و به اقدام تبدیل کن.</p></div></div>
+ <div class="card"><input class="field" id="goalInput" placeholder="عنوان هدف جدید"><textarea class="field" id="goalDetail" placeholder="چرا این هدف مهم است؟ اولین قدم چیست؟"></textarea><button class="btn primary" onclick="addItem('goals','goalInput','goalDetail')">افزودن هدف</button><div id="goalsList"></div></div>
+</section>
+<section class="section" id="mood">
+ <div class="section-head"><div><h2>ثبت حال روزانه</h2><p>بدون قضاوت، فقط مشاهده و آگاهی.</p></div></div>
+ <div class="grid">
+  <div class="card"><h3>امروز چه حالی دارم؟</h3><div id="moodSliders"></div><textarea class="field" id="moodNote" placeholder="چه چیزی روی حال امروز من اثر گذاشت؟"></textarea><button class="btn primary" onclick="saveMood()">ثبت حال امروز</button></div>
+  <div class="card"><h3>آخرین ثبت</h3><div id="lastMood" class="empty">هنوز داده‌ای ثبت نشده است.</div></div>
+ </div>
+</section>
+<section class="section" id="journal">
+ <div class="section-head"><div><h2>خاطرات و شکرگزاری</h2><p>چیزهای کوچک را هم ثبت کن.</p></div></div>
+ <div class="card"><input class="field" id="journalTitle" placeholder="عنوان یادداشت"><textarea class="field" id="journalBody" placeholder="امروز چه اتفاقی افتاد؟ بابت چه چیزی شکرگزارم؟"></textarea><button class="btn primary" onclick="addItem('journal','journalTitle','journalBody')">ثبت یادداشت</button><div id="journalList"></div></div>
+</section>
+<section class="section" id="analytics">
+ <div class="section-head"><div><h2>تحلیل عملکرد</h2><p>نگاهی ساده به استمرار و ثبت‌های تو.</p></div></div>
+ <div class="grid">
+  <div class="card"><h3>تمرین‌های تکمیل‌شده در ۷ روز اخیر</h3><div class="chart" id="practiceChart"></div></div>
+  <div class="card"><h3>شاخص‌های کلی</h3><div class="item"><span>اهداف ثبت‌شده</span><b id="aGoals">۰</b></div><div class="item"><span>یادداشت‌ها</span><b id="aJournal">۰</b></div><div class="item"><span>روزهای ثبت حال</span><b id="aMood">۰</b></div><div class="item"><span>عادت‌های فعال</span><b id="aHabits">۰</b></div></div>
+ </div>
+</section>
+<section class="section" id="vision">
+ <div class="section-head"><div><h2>Vision Board</h2><p>تصویر و توصیف آینده‌ای که می‌خواهی بسازی.</p></div></div>
+ <div class="card"><input class="field" id="visionTitle" placeholder="نام آرزو یا چشم‌انداز"><textarea class="field" id="visionBody" placeholder="وقتی به آن رسیدم زندگی‌ام چه شکلی است؟"></textarea><input class="field" id="visionImage" placeholder="لینک تصویر (اختیاری)"><button class="btn primary" onclick="addVision()">افزودن به تابلوی آرزوها</button><div id="visionList" class="grid" style="margin-top:12px"></div></div>
+</section>
+<section class="section" id="focus">
+ <div class="section-head"><div><h2>اتاق تمرکز</h2><p>یک کار، یک بازه، بدون حواس‌پرتی.</p></div></div>
+ <div class="card" style="text-align:center"><div class="muted">زمان باقی‌مانده</div><div class="big" id="timerDisplay" style="font-size:56px;margin:12px">25:00</div><div class="actions" style="justify-content:center"><button class="btn" onclick="setTimer(15)">۱۵ دقیقه</button><button class="btn" onclick="setTimer(25)">۲۵ دقیقه</button><button class="btn" onclick="setTimer(50)">۵۰ دقیقه</button></div><input class="field" id="focusTask" placeholder="در این بازه روی چه کاری تمرکز می‌کنم؟"><div class="actions" style="justify-content:center"><button class="btn primary" id="timerToggle" onclick="toggleTimer()">شروع تمرکز</button><button class="btn" onclick="resetTimer()">بازنشانی</button></div><p class="muted" id="focusStatus">قبل از شروع، فقط یک هدف مشخص کن.</p></div>
+</section>
+<section class="section" id="finance">
+ <div class="section-head"><div><h2>مدیریت مالی شخصی</h2><p>ثبت ساده ورودی‌ها و خروجی‌ها؛ واحد پول را خودت انتخاب کن.</p></div></div>
+ <div class="card"><div class="grid"><div><label class="muted">شرح تراکنش</label><input class="field" id="financeTitle" placeholder="مثلاً خرید روزانه"></div><div><label class="muted">مبلغ</label><input class="field" id="financeAmount" type="number" min="0" placeholder="۰"></div></div><div class="actions"><button class="btn primary" onclick="addFinance('in')">ثبت درآمد</button><button class="btn" onclick="addFinance('out')">ثبت هزینه</button></div><div id="financeSummary" class="row" style="margin:18px 0"></div><div id="financeList"></div></div>
+</section>
+<section class="section" id="habits">
+ <div class="section-head"><div><h2>ردیاب عادت‌ها</h2><p>عادت کوچک، تکرار بزرگ.</p></div></div>
+ <div class="card"><div class="row"><input class="field" id="habitInput" placeholder="عادت جدید" style="margin:0"><button class="btn primary" onclick="addHabit()">افزودن</button></div><div id="habitsList"></div></div>
+</section>
+<section class="section" id="timeline">
+ <div class="section-head"><div><h2>خط زمانی زندگی</h2><p>نقاط عطف و لحظه‌هایی که تو را ساخته‌اند.</p></div></div>
+ <div class="card"><input class="field" id="timeTitle" placeholder="عنوان اتفاق"><input class="field" id="timeDate" type="date"><textarea class="field" id="timeBody" placeholder="چرا این لحظه مهم است؟"></textarea><button class="btn primary" onclick="addItem('timeline','timeTitle','timeBody','timeDate')">ثبت در خط زمانی</button><div id="timelineList"></div></div>
+</section>
+<section class="section" id="calm">
+ <div class="section-head"><div><h2>آرامش و تنفس</h2><p>چند لحظه مکث و بازگشت به اکنون.</p></div></div>
+ <div class="card" style="text-align:center"><div class="muted">چرخه تنفس ۴ - ۴ - ۶</div><div id="breathCircle" style="width:170px;height:170px;border:1px solid #82cff0;border-radius:50%;margin:22px auto;display:grid;place-items:center;box-shadow:0 0 35px #82cff022;transition:transform 4s ease"><div><div class="big" id="breathCount">۴</div><div id="breathLabel" class="muted">دم</div></div></div><button class="btn primary" id="breathBtn" onclick="toggleBreath()">شروع تمرین</button><p class="muted">اگر احساس ناراحتی یا سرگیجه کردی، تمرین را متوقف کن و به تنفس طبیعی برگرد.</p></div>
+</section>
+<section class="section" id="growth">
+ <div class="section-head"><div><h2>نقشه رشد شخصی</h2><p>سطح تو از استمرار و اقدام‌های ثبت‌شده الهام می‌گیرد.</p></div></div>
+ <div class="grid"><div class="card"><h3>سطح فعلی</h3><div class="big" id="growthLevel">۱</div><div class="progress"><span id="levelBar" style="width:0%"></span></div><p class="muted" id="levelHint">برای رشد، قدم‌های کوچک را ادامه بده.</p></div><div class="card"><h3>نشان‌های مسیر</h3><div id="badges" class="actions"></div></div></div>
+</section>
+<section class="section" id="settings">
+ <div class="section-head"><div><h2>تنظیمات و پشتیبان</h2><p>اطلاعات روی همین مرورگر و دستگاه ذخیره می‌شوند.</p></div></div>
+ <div class="grid">
+  <div class="card"><h3>پشتیبان‌گیری</h3><p class="muted">یک فایل JSON از داده‌ها بگیر و در جای امن نگه دار.</p><button class="btn primary" onclick="exportData()">دریافت فایل پشتیبان</button></div>
+  <div class="card"><h3>بازیابی اطلاعات</h3><p class="muted">فایل پشتیبان قبلی را انتخاب کن. داده‌های فعلی با محتوای فایل جایگزین می‌شوند.</p><input class="field" type="file" id="restoreFile" accept=".json,application/json"><button class="btn" onclick="importData()">بازیابی از فایل</button></div>
+  <div class="card"><h3>حریم داده‌ها</h3><p class="muted">این نسخه مستقل و آفلاین است؛ ورود کاربری، همگام‌سازی ابری یا رمزگذاری حرفه‌ای ندارد. پاک‌کردن داده‌های مرورگر ممکن است اطلاعات را حذف کند. مرتب پشتیبان بگیر.</p></div>
+  <div class="card"><h3>بازنشانی</h3><p class="muted">این کار همه داده‌های ذخیره‌شده را از این مرورگر پاک می‌کند.</p><button class="btn danger" onclick="clearAll()">پاک‌کردن همه اطلاعات</button></div>
+ </div>
+</section>
+</main></div>
+<nav class="bottom" id="bottomNav">
+ <button class="active" data-page="dashboard"><span>⌂</span>خانه</button><button data-page="practice"><span>◈</span>۳۶۹</button><button data-page="goals"><span>◎</span>اهداف</button><button data-page="focus"><span>◷</span>تمرکز</button><button data-page="habits"><span>✓</span>عادت</button><button data-page="settings"><span>⚙</span>تنظیمات</button>
 </nav>
-
-<main>
-
-<section id="dashboard" class="page">
-<div class="heading"><h3>داشبورد امروز</h3><span>DAILY OVERVIEW</span></div>
-<div class="grid">
-<div class="panel">
-<h3>تمرین امروز ۳۶۹</h3>
-<p class="muted">نیت خود را بنویس و سه مرحله روزانه را دنبال کن.</p>
-<textarea id="mainIntention" placeholder="نیت یا هدف امروزت را بنویس..."></textarea>
-<button class="primary" onclick="saveIntention()">ذخیره نیت امروز</button>
-<div class="session-list">
-<div class="session"><div><strong>☀️ مرحله صبح</strong><small>۳ بار نوشتن نیت</small></div><strong>۳</strong></div>
-<div class="session"><div><strong>🌤 مرحله ظهر</strong><small>۶ بار نوشتن نیت</small></div><strong>۶</strong></div>
-<div class="session"><div><strong>🌙 مرحله شب</strong><small>۹ بار نوشتن نیت</small></div><strong>۹</strong></div>
-</div>
-</div>
-<div class="panel">
-<h3>پیشرفت امروز</h3>
-<p class="muted">سه مرحله تمرین روزانه</p>
-<div style="font-size:38px;color:var(--gold);margin:15px 0">✦</div>
-<h2 id="todayPercent">۰٪</h2>
-<div class="progress-track"><div class="progress-fill" id="todayProgress"></div></div>
-<p class="muted" id="todayMessage">اولین قدم را بردار.</p>
-<button class="secondary" onclick="showSection('practice')">رفتن به تمرین</button>
-</div>
-</div>
-</section>
-
-<section id="practice" class="page" hidden>
-<div class="heading"><h3>تمرین اختصاصی ۳۶۹</h3><span>DAILY PRACTICE</span></div>
-<div class="panel">
-<h3>نیت امروز</h3>
-<p class="muted">یک جمله روشن و مثبت انتخاب کن.</p>
-<textarea id="practiceIntention" placeholder="جمله نیت تو..."></textarea>
-<div class="session-list">
-<div class="session"><div><strong>☀️ صبح</strong><small>۳ مرتبه</small></div><button class="primary" id="morningBtn" onclick="completeSession('morning')">ثبت انجام</button></div>
-<div class="session"><div><strong>🌤 ظهر</strong><small>۶ مرتبه</small></div><button class="primary" id="noonBtn" onclick="completeSession('noon')">ثبت انجام</button></div>
-<div class="session"><div><strong>🌙 شب</strong><small>۹ مرتبه</small></div><button class="primary" id="nightBtn" onclick="completeSession('night')">ثبت انجام</button></div>
-</div>
-<p class="muted" style="margin-top:20px">این تمرین برای تمرکز و خودبازاندیشی است؛ نوشتن به‌تنهایی تحقق خواسته‌ها را تضمین نمی‌کند.</p>
-</div>
-</section>
-
-<section id="journey" class="page" hidden>
-<div class="heading"><h3>مسیر ۲۱ روزه</h3><span>21 DAYS JOURNEY</span></div>
-<div class="panel">
-<h3>برنامه رشد شخصی</h3>
-<p class="muted">فعالیت‌های روزانه را انجام بده و ثبت کن.</p>
-<div class="day-grid" id="journeyDays"></div>
-</div>
-</section>
-
-<section id="notes" class="page" hidden>
-<div class="heading"><h3>دفتر نیت‌ها و یادداشت‌ها</h3><span>MY JOURNAL</span></div>
-<div class="panel">
-<h3>امروز چه چیزی در ذهن توست؟</h3>
-<textarea id="journalInput" placeholder="افکار، احساسات و اتفاقات امروزت..."></textarea>
-<button class="primary" onclick="saveJournal()">ثبت یادداشت</button>
-<div id="journalList" style="margin-top:20px"></div>
-</div>
-</section>
-
-<section id="progress" class="page" hidden>
-<div class="heading"><h3>گزارش پیشرفت</h3><span>MY PERFORMANCE</span></div>
-<div class="panel">
-<h3>نمودار مسیر ۲۱ روزه</h3>
-<p class="muted">فعالیت‌های تکمیل‌شده در طول برنامه</p>
-<div id="progressSummary"></div>
-<canvas id="progressChart" width="600" height="260" style="width:100%;margin-top:20px"></canvas>
-</div>
-</section>
-
-<section id="settings" class="page" hidden>
-<div class="heading"><h3>تنظیمات باشگاه</h3><span>PERSONAL SETTINGS</span></div>
-<div class="panel">
-<h3>مدیریت اطلاعات</h3>
-<p class="muted">اطلاعات در مرورگر همین دستگاه ذخیره می‌شوند.</p>
-<button class="secondary" onclick="exportBackup()">دریافت نسخه پشتیبان</button>
-<div style="height:18px"></div>
-<label>بازیابی نسخه پشتیبان</label>
-<input type="file" id="backupFile" accept=".json">
-<button class="primary" onclick="importBackup()">بازیابی اطلاعات</button>
-<p class="muted" style="margin-top:20px">این نسخه ورود امن مدیریتی یا همگام‌سازی آنلاین ندارد. برای این امکانات باید سرور و احراز هویت واقعی اضافه شود.</p>
-</div>
-</section>
-
-</main>
-
-<nav class="bottom-nav">
-<button onclick="showSection('dashboard')"><span>⌂</span>خانه</button>
-<button onclick="showSection('practice')"><span>✧</span>۳۶۹</button>
-<button onclick="showSection('journey')"><span>◷</span>۲۱ روز</button>
-<button onclick="showSection('notes')"><span>▤</span>دفتر</button>
-<button onclick="showSection('settings')"><span>⚙</span>تنظیمات</button>
-</nav>
-
-<footer>CLUB369 · GROW WITH PURPOSE · BUILD WITH DISCIPLINE</footer>
-</div>
-
-<script>
-"use strict";
-
-const KEY="club369_final_v1";
-const defaults={
-intention:"",
-sessions:{},
-days:{},
-journals:[]
-};
-
-function loadData(){
-try{
-const saved=localStorage.getItem(KEY);
-return saved?{...defaults,...JSON.parse(saved)}:{...defaults};
-}catch(e){return {...defaults};}
-}
-
-let data=loadData();
-
-function saveData(){
-try{
-localStorage.setItem(KEY,JSON.stringify(data));
-updateDashboard();
-}catch(e){
-alert("فضای ذخیره‌سازی مرورگر در دسترس نیست.");
-}
-}
-
-function todayKey(){
-const d=new Date();
-return [
-d.getFullYear(),
-String(d.getMonth()+1).padStart(2,"0"),
-String(d.getDate()).padStart(2,"0")
-].join("-");
-}
-
-function todaySessions(){
-const key=todayKey();
-if(!data.sessions[key]){
-data.sessions[key]={morning:false,noon:false,night:false};
-}
-return data.sessions[key];
-}
-
-function showSection(id){
-document.querySelectorAll(".page").forEach(page=>{
-page.hidden=page.id!==id;
-});
-window.scrollTo({top:0,behavior:"smooth"});
-if(id==="journey")renderJourney();
-if(id==="notes")renderJournals();
-if(id==="progress")drawChart();
-if(id==="dashboard")updateDashboard();
-}
-
-function updateDate(){
-document.getElementById("todayDate").textContent=
-new Intl.DateTimeFormat("fa-IR",{
-weekday:"long",day:"numeric",month:"long"
-}).format(new Date());
-}
-
-function saveIntention(){
-const value=document.getElementById("mainIntention").value.trim();
-if(!value){alert("ابتدا نیت امروزت را بنویس.");return;}
-data.intention=value;
-saveData();
-alert("نیت امروز ذخیره شد ❤️");
-}
-
-function completeSession(type){
-const input=document.getElementById("practiceIntention");
-const intention=input.value.trim()||data.intention;
-if(!intention){alert("ابتدا نیت خودت را بنویس.");return;}
-
-const sessions=todaySessions();
-if(sessions[type]){alert("این مرحله قبلاً ثبت شده است.");return;}
-
-sessions[type]=true;
-data.intention=intention;
-saveData();
-updateSessionButtons();
-alert("آفرین! مرحله با موفقیت ثبت شد.");
-}
-
-function updateSessionButtons(){
-const sessions=todaySessions();
-[
-["morning","morningBtn"],
-["noon","noonBtn"],
-["night","nightBtn"]
-].forEach(([key,id])=>{
-const button=document.getElementById(id);
-button.textContent=sessions[key]?"✓ انجام شد":"ثبت انجام";
-button.disabled=sessions[key];
-button.style.opacity=sessions[key]?".55":"1";
-});
-}
-
-function updateDashboard(){
-const sessions=todaySessions();
-const completed=Object.values(sessions).filter(Boolean).length;
-const percent=Math.round(completed/3*100);
-
-document.getElementById("todayPercent").textContent=
-percent.toLocaleString("fa-IR")+"٪";
-document.getElementById("todayProgress").style.width=percent+"%";
-document.getElementById("todayMessage").textContent=
-completed===3?"عالی! هر سه مرحله امروز تکمیل شد.":"ادامه بده؛ هر قدم کوچک ارزشمند است.";
-
-const activeDays=Object.values(data.sessions).filter(day=>
-Object.values(day).some(Boolean)
-).length;
-
-const sessionCount=Object.values(data.sessions).reduce(
-(sum,day)=>sum+Object.values(day).filter(Boolean).length,0
-);
-
-const taskCount=Object.values(data.days).filter(Boolean).length;
-
-document.getElementById("statDays").textContent=activeDays.toLocaleString("fa-IR");
-document.getElementById("statSessions").textContent=sessionCount.toLocaleString("fa-IR");
-document.getElementById("statTasks").textContent=taskCount.toLocaleString("fa-IR");
-document.getElementById("statLevel").textContent=
-(1+Math.floor((activeDays+taskCount)/10)).toLocaleString("fa-IR");
-
-const main=document.getElementById("mainIntention");
-const practice=document.getElementById("practiceIntention");
-
-if(document.activeElement!==main)main.value=data.intention||"";
-if(document.activeElement!==practice)practice.value=data.intention||"";
-
-updateSessionButtons();
-}
-
-const tasks=[
-"تعیین هدف اصلی",
-"۱۰ دقیقه تمرکز",
-"نوشتن سه مورد سپاسگزاری",
-"مرتب کردن فضای شخصی",
-"مطالعه ۱۵ دقیقه",
-"پیاده‌روی یا تحرک",
-"مرور هفته اول",
-"نوشتن اهداف کوتاه‌مدت",
-"کاهش حواس‌پرتی",
-"تمرین نظم شخصی",
-"ثبت یک موفقیت کوچک",
-"زمان برای یادگیری",
-"مرور عادت‌های روزانه",
-"ارزیابی نیمه مسیر",
-"انجام یک کار عقب‌افتاده",
-"تمرین صبوری",
-"برنامه‌ریزی فردا",
-"مرور دستاوردها",
-"اصلاح یک عادت",
-"ثبت تجربه‌های مسیر",
-"جمع‌بندی و جشن پیشرفت"
-];
-
-function renderJourney(){
-const container=document.getElementById("journeyDays");
-container.innerHTML="";
-
-tasks.forEach((task,index)=>{
-const day=index+1;
-const card=document.createElement("div");
-card.className="day-card";
-
-const title=document.createElement("strong");
-title.textContent="روز "+day;
-
-const description=document.createElement("p");
-description.textContent=task;
-
-const checkbox=document.createElement("input");
-checkbox.type="checkbox";
-checkbox.checked=Boolean(data.days[day]);
-checkbox.setAttribute("aria-label","تکمیل روز "+day);
-
-checkbox.onchange=()=>{
-data.days[day]=checkbox.checked;
-saveData();
-renderJourney();
-};
-
-card.append(title,description,checkbox);
-container.appendChild(card);
-});
-}
-
-function saveJournal(){
-const input=document.getElementById("journalInput");
-const value=input.value.trim();
-
-if(!value){alert("ابتدا یادداشتت را بنویس.");return;}
-
-data.journals.unshift({
-text:value,
-date:new Date().toISOString()
-});
-
-saveData();
-input.value="";
-renderJournals();
-alert("یادداشت ذخیره شد.");
-}
-
-function renderJournals(){
-const container=document.getElementById("journalList");
-container.innerHTML="";
-
-if(!data.journals.length){
-container.textContent="هنوز یادداشتی ثبت نشده است.";
-return;
-}
-
-data.journals.forEach(item=>{
-const card=document.createElement("div");
-card.className="journal-card";
-
-const date=document.createElement("small");
-date.textContent=new Date(item.date).toLocaleString("fa-IR");
-
-const text=document.createElement("p");
-text.textContent=item.text;
-
-card.append(date,text);
-container.appendChild(card);
-});
-}
-
-function drawChart(){
-const canvas=document.getElementById("progressChart");
-const ctx=canvas.getContext("2d");
-const width=canvas.width;
-const height=canvas.height;
-
-ctx.clearRect(0,0,width,height);
-
-const values=tasks.map((_,i)=>data.days[i+1]?1:0);
-const bottom=height-35;
-const barWidth=15;
-const gap=11;
-
-ctx.strokeStyle="rgba(130,207,240,.15)";
-for(let i=0;i<=1;i++){
-const y=bottom-i*165;
-ctx.beginPath();
-ctx.moveTo(15,y);
-ctx.lineTo(width-10,y);
-ctx.stroke();
-}
-
-values.forEach((value,index)=>{
-const x=22+index*(barWidth+gap);
-const barHeight=value*165;
-ctx.fillStyle=value?"#C5A45B":"#82CFF0";
-ctx.beginPath();
-ctx.roundRect(x,bottom-barHeight,barWidth,barHeight,4);
-ctx.fill();
-});
-
-const total=values.reduce((a,b)=>a+b,0);
-document.getElementById("progressSummary").textContent=
-total.toLocaleString("fa-IR")+" فعالیت از ۲۱ فعالیت برنامه تکمیل شده است.";
-}
-
-function exportBackup(){
-const blob=new Blob(
-[JSON.stringify(data,null,2)],
-{type:"application/json"}
-);
-const url=URL.createObjectURL(blob);
-const link=document.createElement("a");
-link.href=url;
-link.download="CLUB369-backup.json";
-link.click();
-setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-
-function importBackup(){
-const file=document.getElementById("backupFile").files[0];
-if(!file){alert("ابتدا فایل پشتیبان را انتخاب کن.");return;}
-
-const reader=new FileReader();
-
-reader.onload=()=>{
-try{
-const imported=JSON.parse(reader.result);
-if(!imported||typeof imported!=="object"||
-!imported.sessions||!imported.days||
-!Array.isArray(imported.journals)){
-throw new Error("Invalid backup");
-}
-if(!confirm("اطلاعات فعلی جایگزین شود؟"))return;
-
-data={...defaults,...imported};
-saveData();
-renderJourney();
-renderJournals();
-alert("اطلاعات بازیابی شد.");
-}catch(e){
-alert("فایل پشتیبان معتبر نیست.");
-}
-};
-
-reader.readAsText(file);
-}
-
-updateDate();
-updateDashboard();
-renderJourney();
-renderJournals();
-</script>
-</body>
-</html>
+<div class="footer">CLUB369 · BUILD YOUR DAYS 
