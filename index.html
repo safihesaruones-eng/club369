@@ -4,246 +4,410 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10130f">
-<title>باشگاه ۳۶۹</title>
+<meta name="theme-color" content="#10130e">
+<title>CLUB369 | Premium</title>
 <style>
+:root{--bg:#0b0e0a;--panel:#151a13;--panel2:#1d2419;--olive:#647747;--gold:#c5a45b;--text:#f2f0e8;--muted:#9ba08f;--line:#30382b;--green:#a4b77d}
 *{box-sizing:border-box}
-body{margin:0;background:#10130f;color:#f2f0e8;font-family:Tahoma,Arial;line-height:1.9}
-.container{max-width:900px;margin:auto;padding:20px}
-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #394331;padding-bottom:15px}
-.logo{border:2px solid #c7a96b;border-radius:50%;padding:8px 12px;color:#e1c98f;font-weight:bold}
-h1,h2,h3{margin-top:10px}
-.gold{color:#d5b879}
-.muted{color:#a9ad9f;font-size:13px}
-.hero{padding:30px 0}
-.card{background:#1b2119;border:1px solid #394331;border-radius:16px;padding:18px;margin:12px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-button{background:#c7a96b;color:#171910;border:0;border-radius:10px;padding:11px 15px;font-weight:bold;cursor:pointer}
-.alt{background:transparent;border:1px solid #c7a96b;color:#e1c98f}
-input{background:#10130f;color:white;border:1px solid #394331;border-radius:9px;padding:12px;width:100%;margin:6px 0}
-.days{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
-.day{background:#222a20;color:white;border:1px solid #394331;padding:9px 2px}
-.day.active{border:2px solid #c7a96b;color:#e1c98f}
-.day.done{background:#394331}
-.task{display:flex;align-items:center;gap:12px;border-bottom:1px solid #394331;padding:12px 0}
-.task input{width:20px;accent-color:#c7a96b}
-.task label{flex:1}
-.progress{height:9px;background:#30382c;border-radius:10px;overflow:hidden}
-.progress div{height:100%;background:#c7a96b;width:0}
+body{margin:0;background:radial-gradient(ellipse at top,#202a1b,#0b0e0a 55%);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+button,input{font:inherit}
+button{cursor:pointer}
+header{padding:24px 16px;text-align:center;border-bottom:1px solid var(--line);background:#10140f}
+.logo{font-size:30px;font-weight:900;letter-spacing:5px;color:var(--gold)}
+.tag{font-size:10px;letter-spacing:3px;color:var(--muted)}
+.motto{font-size:11px;color:var(--gold);margin-top:12px;direction:ltr}
+nav{display:flex;gap:7px;overflow:auto;padding:12px;position:sticky;top:0;z-index:5;background:#0b0e0af2;border-bottom:1px solid var(--line)}
+nav button{white-space:nowrap;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:8px 13px;font-size:12px}
+nav button.active,.primary{background:var(--olive)!important;color:white!important;border-color:var(--olive)!important}
+main{max-width:950px;margin:auto;padding:18px}
+.page{display:none}.page.active{display:block}
+h2{font-size:19px;color:var(--gold);margin:12px 0}
+h3{font-size:14px;margin:0 0 10px}
+.small,.muted{font-size:12px;color:var(--muted)}
+.hero{padding:28px 20px;border:1px solid #39452f;border-radius:18px;background:linear-gradient(130deg,#202a1b,#11160f);margin-bottom:18px}
+.hero .eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px}
+.hero h1{font-size:26px;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.stat{font-size:25px;font-weight:bold;color:var(--gold)}
+.stat-label{font-size:11px;color:var(--muted)}
+.progress{height:9px;background:#30382b;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--olive),var(--gold));transition:.3s}
+button{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--panel2);color:var(--text)}
+button.primary{font-weight:bold}
+button.danger{color:#e5a19a;border-color:#75453e}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+input[type=text],input[type=password],select{width:100%;background:#0d110c;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;margin:5px 0 12px}
+.task{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid var(--line);font-size:13px}
+.task:last-child{border:0}
+.task input{accent-color:var(--gold);width:19px;height:19px}
+.task input:checked+label{color:var(--green);text-decoration:line-through}
+.day-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.day{padding:8px 2px;text-align:center;border:1px solid var(--line);border-radius:10px;font-size:11px;background:#11160f}
+.day.done{background:#344329;border-color:var(--olive);color:#e8e8d5}
+.day.selected{outline:2px solid var(--gold)}
+canvas{width:100%;height:190px;display:block}
 .hidden{display:none!important}
-.notice{background:#292719;border:1px solid #665637;border-radius:10px;padding:12px;font-size:12px;color:#e5d6ae}
-footer{text-align:center;color:#777e70;margin:35px 0;font-size:12px}
+.notice{border-right:3px solid var(--gold);padding:10px 12px;background:#29271d;border-radius:8px;font-size:11px;color:#ddd2ae}
+footer{text-align:center;padding:30px 10px;color:var(--muted);font-size:10px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-<div class="container">
 <header>
- <div><span class="logo">۳۶۹</span> <strong>باشگاه ۳۶۹</strong></div>
- <button class="alt" id="adminButton">ورود مدیر</button>
- <button class="alt hidden" id="logoutButton">خروج</button>
+ <div class="logo">CLUB369</div>
+ <div class="tag">DISCIPLINE • ENERGY • TRANSFORMATION</div>
+ <div class="motto">In the name of God, in the memory of God, for God</div>
 </header>
 
-<section class="hero">
- <div class="gold">THE 369 CLUB</div>
- <h1>In the name of God,<br>in the memory of God,<br>for God</h1>
- <p class="muted">۲۱ روز برای نظم، آگاهی و رشد درونی.</p>
- <p class="gold">هر روز یک قدم؛ هر قدم یک تغییر.</p>
-</section>
+<nav>
+ <button class="active" data-page="home">خانه</button>
+ <button data-page="journey">مسیر ۲۱ روزه</button>
+ <button data-page="charts">نمودارها</button>
+ <button data-page="profile">پروفایل</button>
+ <button data-page="admin">مدیریت</button>
+</nav>
 
-<div class="grid">
- <div class="card">
-  <h3>پیشرفت مسیر</h3>
-  <h2 class="gold" id="percent">۰٪</h2>
-  <div class="progress"><div id="bar"></div></div>
-  <p class="muted" id="completed">۰ از ۲۱ روز</p>
+<main>
+<section id="home" class="page active">
+ <div class="hero">
+  <div class="eyebrow">WELCOME TO YOUR JOURNEY</div>
+  <h1>به باشگاه ۳۶۹ خوش آمدی</h1>
+  <p class="small">هر روز یک قدم؛ هر قدم نزدیک‌تر به نسخه بهتر خودت.</p>
  </div>
- <div class="card">
-  <h3>روز انتخاب‌شده</h3>
-  <h2 class="gold" id="dayNumber">روز ۱</h2>
-  <p class="muted">فعالیت‌های امروزت را انجام بده.</p>
- </div>
-</div>
-
-<h3>مسیر ۲۱ روزه</h3>
-<div class="days" id="days"></div>
-
-<div class="card">
- <h3 id="taskTitle">فعالیت‌های روز اول</h3>
- <div id="tasks"></div>
-</div>
-
-<section id="login" class="card hidden">
- <h3>ورود مدیر باشگاه</h3>
- <input id="username" placeholder="نام کاربری">
- <input id="password" type="password" placeholder="رمز عبور">
- <button id="loginButton">ورود به پنل</button>
- <p class="muted" id="loginMessage"></p>
-</section>
-
-<section id="panel" class="hidden">
- <h2 class="gold">پنل شخصی مدیر</h2>
+ <h2>نمای کلی عملکرد</h2>
  <div class="grid">
-  <div class="card">
-   <h3>تغییر اطلاعات ورود</h3>
-   <input id="newUsername" placeholder="نام کاربری جدید">
-   <input id="oldPassword" type="password" placeholder="رمز فعلی">
-   <input id="newPassword" type="password" placeholder="رمز جدید، حداقل ۶ نویسه">
-   <button id="saveAccount">ذخیره تغییرات</button>
-   <p class="muted" id="accountMessage"></p>
-  </div>
-  <div class="card">
-   <h3>پشتیبان اطلاعات</h3>
-   <button class="alt" id="backup">دریافت فایل پشتیبان</button>
-   <p class="muted">از اطلاعات پیشرفتت نسخه پشتیبان بگیر.</p>
-  </div>
+  <div class="card"><div class="stat" id="homePercent">۰٪</div><div class="stat-label">پیشرفت کل</div></div>
+  <div class="card"><div class="stat" id="homeDays">۰ / ۲۱</div><div class="stat-label">روزهای تکمیل‌شده</div></div>
+  <div class="card"><div class="stat" id="homeTasks">۰</div><div class="stat-label">فعالیت‌های انجام‌شده</div></div>
+  <div class="card"><div class="stat" id="homeStreak">۰</div><div class="stat-label">روزهای کامل متوالی</div></div>
  </div>
- <div class="notice">
- این نسخه آزمایشی و محلی است. رمز و اطلاعات در مرورگر همین دستگاه ذخیره می‌شوند. برای حفاظت واقعی از پنل در سایت عمومی باید ورود مدیر به سرور امن متصل شود.
+ <div class="card">
+  <h3>مسیر پیشرفت</h3>
+  <div class="progress"><span id="homeBar"></span></div>
+  <p class="small" id="homeMessage">شروع سفر تو از همین امروز است.</p>
+  <button class="primary" onclick="showPage('journey')">ادامه مسیر ۲۱ روزه</button>
+ </div>
+ <div class="card">
+  <h3>فعالیت‌های روز انتخاب‌شده</h3>
+  <div id="homeTasksList"></div>
+  <button onclick="showPage('journey')">مشاهده برنامه کامل</button>
  </div>
 </section>
 
-<footer>باشگاه ۳۶۹ | مسیر آگاهی و رشد</footer>
-</div>
+<section id="journey" class="page">
+ <h2>برنامه ۲۱ روزه</h2>
+ <p class="small">روز موردنظرت را انتخاب کن و فعالیت‌ها را ثبت کن.</p>
+ <div class="card"><div class="day-grid" id="dayGrid"></div></div>
+ <div class="card">
+  <h3 id="dayTitle">روز اول</h3>
+  <div class="progress"><span id="dayBar"></span></div>
+  <p class="small" id="dayStatus"></p>
+  <div id="taskList"></div>
+ </div>
+ <div class="actions">
+  <button onclick="changeDay(-1)">روز قبل</button>
+  <button onclick="changeDay(1)">روز بعد</button>
+ </div>
+</section>
+
+<section id="charts" class="page">
+ <h2>مرکز تحلیل عملکرد</h2>
+ <div class="card">
+  <h3>پیشرفت ۲۱ روزه</h3>
+  <canvas id="chart21"></canvas>
+  <p class="small">تعداد فعالیت‌های انجام‌شده در هر روز</p>
+ </div>
+ <div class="card">
+  <h3>عملکرد هفتگی مسیر</h3>
+  <canvas id="chart7"></canvas>
+  <p class="small">مقایسه فعالیت‌های هفت روز اخیر</p>
+ </div>
+ <div class="grid">
+  <div class="card"><div class="stat" id="chartDone">۰</div><div class="stat-label">کل فعالیت‌ها</div></div>
+  <div class="card"><div class="stat" id="chartRate">۰٪</div><div class="stat-label">میانگین تکمیل</div></div>
+ </div>
+</section>
+
+<section id="profile" class="page">
+ <h2>پروفایل شخصی</h2>
+ <div class="card">
+  <h3>اطلاعات تو</h3>
+  <label class="small">نام نمایشی</label>
+  <input id="displayName" type="text" placeholder="نام خودت را وارد کن">
+  <button class="primary" onclick="saveProfile()">ذخیره پروفایل</button>
+ </div>
+ <div class="card">
+  <h3>گزارش عملکرد</h3>
+  <p>روزهای تکمیل‌شده: <b id="profileDays">۰</b> از ۲۱</p>
+  <p>فعالیت‌های انجام‌شده: <b id="profileTasks">۰</b> از ۱۰۵</p>
+  <p>درصد پیشرفت: <b id="profilePercent">۰٪</b></p>
+ </div>
+</section>
+
+<section id="admin" class="page">
+ <h2>پنل مدیریت CLUB369</h2>
+ <div id="adminLogin" class="card">
+  <p class="small">ورود مدیر اصلی</p>
+  <label class="small">نام کاربری</label>
+  <input id="username" type="text" placeholder="نام کاربری">
+  <label class="small">رمز عبور</label>
+  <input id="password" type="password" placeholder="رمز عبور">
+  <button class="primary" onclick="login()">ورود به پنل</button>
+  <p id="loginMessage" class="small"></p>
+ </div>
+ <div id="adminPanel" class="hidden">
+  <div class="card">
+   <h3>تنظیمات حساب مدیر</h3>
+   <label class="small">رمز فعلی</label>
+   <input id="oldPass" type="password" placeholder="رمز فعلی">
+   <label class="small">نام کاربری جدید</label>
+   <input id="newUser" type="text" placeholder="نام کاربری جدید">
+   <label class="small">رمز جدید، حداقل ۶ نویسه</label>
+   <input id="newPass" type="password" placeholder="رمز جدید">
+   <button class="primary" onclick="changeAccount()">ذخیره تغییرات</button>
+   <p id="accountMessage" class="small"></p>
+  </div>
+  <div class="card">
+   <h3>مدیریت اطلاعات</h3>
+   <div class="actions">
+    <button class="primary" onclick="backup()">دریافت نسخه پشتیبان</button>
+    <button onclick="document.getElementById('restoreFile').click()">بازیابی نسخه پشتیبان</button>
+    <input id="restoreFile" type="file" accept=".json,application/json" class="hidden" onchange="restoreBackup(event)">
+   </div>
+   <hr>
+   <button class="danger" onclick="resetProgress()">پاک کردن پیشرفت ۲۱ روزه</button>
+   <p id="adminMessage" class="small"></p>
+  </div>
+  <button onclick="logout()">خروج از پنل مدیر</button>
+ </div>
+ <div class="notice" style="margin-top:14px">
+  هشدار امنیتی: ورود این نسخه آزمایشی و محلی است. برای سایت عمومی، احراز هویت امن سمت سرور لازم است.
+ </div>
+</section>
+</main>
+<footer>CLUB369 • BUILT WITH PURPOSE • 369</footer>
 
 <script>
 const activities=[
-'شروع روز با نیت و شکرگزاری',
-'۱۰ دقیقه سکوت و تنفس آگاهانه',
-'۲۰ دقیقه حرکت و فعالیت بدنی',
-'۲۰ دقیقه مطالعه یا یادگیری',
-'مرور روز و ثبت یک نکته مثبت'
+ "بیداری و شروع آگاهانه روز",
+ "مدیتیشن، تمرکز یا دعا",
+ "فعالیت بدنی و مراقبت از بدن",
+ "یادگیری و مطالعه",
+ "مرور اهداف و ثبت شکرگزاری"
 ];
+const KEY="club369_premium_v2";
+const defaults={progress:{},name:"عضو باشگاه ۳۶۹",account:{user:"369admin",pass:"369369"}};
+let data;
+try{
+ data=JSON.parse(localStorage.getItem(KEY))||defaults;
+}catch(e){data=defaults}
+data.progress=data.progress||{};
+data.account=data.account||defaults.account;
+let selected=1,logged=false;
 
-const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
-let selected=1;
-let progress=JSON.parse(localStorage.getItem('369progress')||'{}');
-let account=JSON.parse(localStorage.getItem('369account')||'null')||{user:'369admin',pass:'369369'};
-let logged=false;
-
-function complete(d){
- return (progress[d]||[]).length===activities.length;
-}
-
-function save(){
- localStorage.setItem('369progress',JSON.stringify(progress));
- render();
-}
-
-function render(){
- const days=document.getElementById('days');
- days.innerHTML='';
-
+function fa(n){return Number(n).toLocaleString("fa-IR")}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function countDay(d){return (data.progress[d]||[]).length}
+function complete(d){return countDay(d)>=activities.length}
+function totals(){
+ let days=0,tasks=0;
  for(let d=1;d<=21;d++){
-  const b=document.createElement('button');
-  b.className='day'+(selected===d?' active':'')+(complete(d)?' done':'');
-  b.textContent=fa(d);
-  b.onclick=()=>{selected=d;render()};
-  days.appendChild(b);
+  if(complete(d))days++;
+  tasks+=countDay(d);
  }
+ return {days,tasks,pct:Math.round(tasks/105*100)};
+}
+function showPage(id){
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ if(id==="charts")drawCharts();
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 
- const names=['اول','دوم','سوم','چهارم','پنجم','ششم','هفتم','هشتم','نهم','دهم','یازدهم','دوازدهم','سیزدهم','چهاردهم','پانزدهم','شانزدهم','هفدهم','هجدهم','نوزدهم','بیستم','بیست‌ویکم'];
-
- document.getElementById('dayNumber').textContent='روز '+fa(selected);
- document.getElementById('taskTitle').textContent='فعالیت‌های روز '+names[selected-1];
-
- const box=document.getElementById('tasks');
- box.innerHTML='';
-
+function renderDays(){
+ const grid=document.getElementById("dayGrid");grid.innerHTML="";
+ for(let d=1;d<=21;d++){
+  const b=document.createElement("button");
+  b.className="day"+(complete(d)?" done":"")+(selected===d?" selected":"");
+  b.innerHTML=fa(d)+"<small>"+(complete(d)?"تکمیل":"روز")+"</small>";
+  b.onclick=()=>{selected=d;renderDays();renderTasks()};
+  grid.appendChild(b);
+ }
+}
+function renderTasks(){
+ document.getElementById("dayTitle").textContent="روز "+fa(selected);
+ const arr=data.progress[selected]||[];
+ const pct=Math.round(arr.length/5*100);
+ document.getElementById("dayBar").style.width=pct+"%";
+ document.getElementById("dayStatus").textContent=fa(arr.length)+" از ۵ فعالیت انجام شده";
+ const box=document.getElementById("taskList");box.innerHTML="";
  activities.forEach((a,i)=>{
-  const row=document.createElement('div');
-  row.className='task';
-
-  const check=document.createElement('input');
-  check.type='checkbox';
-  check.checked=(progress[selected]||[]).includes(i);
-
+  const row=document.createElement("div");row.className="task";
+  const check=document.createElement("input");check.type="checkbox";
+  check.checked=arr.includes(i);
   check.onchange=()=>{
-   let arr=progress[selected]||[];
-   progress[selected]=check.checked?[...arr,i]:arr.filter(x=>x!==i);
+   let current=data.progress[selected]||[];
+   data.progress[selected]=check.checked?[...current,i]:current.filter(x=>x!==i);
    save();
   };
-
-  const label=document.createElement('label');
-  label.textContent=a;
-  row.append(check,label);
-  box.appendChild(row);
+  const label=document.createElement("label");label.textContent=a;
+  row.append(check,label);box.appendChild(row);
  });
-
- let total=0;
- for(let d=1;d<=21;d++)if(complete(d))total++;
-
- let pct=Math.round(total/21*100);
- document.getElementById('percent').textContent=fa(pct)+'٪';
- document.getElementById('bar').style.width=pct+'%';
- document.getElementById('completed').textContent=fa(total)+' از ۲۱ روز تکمیل شده';
 }
-
-const login=document.getElementById('login');
-const panel=document.getElementById('panel');
-
-document.getElementById('adminButton').onclick=()=>{
- login.classList.toggle('hidden');
- login.scrollIntoView({behavior:'smooth'});
-};
-
-document.getElementById('loginButton').onclick=()=>{
- const u=document.getElementById('username').value;
- const p=document.getElementById('password').value;
-
- if(u===account.user && p===account.pass){
+function changeDay(n){
+ selected=Math.max(1,Math.min(21,selected+n));
+ renderDays();renderTasks();
+}
+function render(){
+ const t=totals();
+ document.getElementById("homePercent").textContent=fa(t.pct)+"٪";
+ document.getElementById("homeDays").textContent=fa(t.days)+" / ۲۱";
+ document.getElementById("homeTasks").textContent=fa(t.tasks);
+ document.getElementById("homeBar").style.width=t.pct+"%";
+ document.getElementById("homeMessage").textContent=t.pct===100?"تبریک! مسیر ۲۱ روزه را کامل کردی.":"هر قدم کوچک، یک پیشرفت بزرگ است.";
+ let streak=0;
+ for(let d=21;d>=1;d--){if(complete(d))streak++;else if(streak)break}
+ document.getElementById("homeStreak").textContent=fa(streak);
+ document.getElementById("completedText").textContent=fa(t.days)+" روز از ۲۱ روز تکمیل شده";
+ document.getElementById("profileDays").textContent=fa(t.days);
+ document.getElementById("profileTasks").textContent=fa(t.tasks);
+ document.getElementById("profilePercent").textContent=fa(t.pct)+"٪";
+ document.getElementById("chartDone").textContent=fa(t.tasks);
+ document.getElementById("chartRate").textContent=fa(t.pct)+"٪";
+ document.getElementById("profileName").textContent=data.name;
+ document.getElementById("displayName").value=data.name;
+ document.getElementById("homeTasksList").innerHTML="";
+ (data.progress[selected]||[]).forEach(i=>{
+  const p=document.createElement("p");p.className="small";p.textContent="✓ "+activities[i];
+  document.getElementById("homeTasksList").appendChild(p);
+ });
+ if(!(data.progress[selected]||[]).length){
+  document.getElementById("homeTasksList").textContent="هنوز فعالیتی برای این روز ثبت نشده است.";
+ }
+ renderDays();renderTasks();
+ if(document.getElementById("charts").classList.contains("active"))drawCharts();
+}
+function drawChart(id,values,maxValue){
+ const canvas=document.getElementById(id);
+ const rect=canvas.getBoundingClientRect();
+ const ratio=window.devicePixelRatio||1;
+ canvas.width=Math.max(300,rect.width)*ratio;
+ canvas.height=190*ratio;
+ const ctx=canvas.getContext("2d");
+ ctx.scale(ratio,ratio);
+ const w=canvas.width/ratio,h=190;
+ const left=30,right=12,top=18,bottom=28;
+ const cw=w-left-right,ch=h-top-bottom;
+ ctx.strokeStyle="#30382b";ctx.lineWidth=1;
+ for(let j=0;j<=4;j++){
+  const y=top+ch*j/4;
+  ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-right,y);ctx.stroke();
+ }
+ const step=cw/Math.max(1,values.length);
+ values.forEach((v,i)=>{
+  const bh=Math.max(2,ch*v/maxValue);
+  const x=left+i*step+step*.18;
+  const y=top+ch-bh;
+  ctx.fillStyle="#8b9b61";
+  ctx.beginPath();
+  ctx.roundRect(x,y,Math.max(4,step*.58),bh,4);
+  ctx.fill();
+  if(values.length<=21){
+   ctx.fillStyle="#a5a897";ctx.font="9px Tahoma";ctx.textAlign="center";
+   ctx.fillText(String(i+1),x+step*.29,h-8);
+  }
+ });
+}
+function drawCharts(){
+ drawChart("chart21",Array.from({length:21},(_,i)=>countDay(i+1)),5);
+ const week=Array.from({length:7},(_,i)=>countDay(Math.max(1,selected-6+i)));
+ drawChart("chart7",week,5);
+}
+function saveProfile(){
+ const name=document.getElementById("displayName").value.trim();
+ if(!name)return alert("لطفاً نام را وارد کن.");
+ data.name=name;save();alert("پروفایل ذخیره شد.");
+}
+function login(){
+ const u=document.getElementById("username").value;
+ const p=document.getElementById("password").value;
+ if(u===data.account.user&&p===data.account.pass){
   logged=true;
-  login.classList.add('hidden');
-  panel.classList.remove('hidden');
-  document.getElementById('adminButton').classList.add('hidden');
-  document.getElementById('logoutButton').classList.remove('hidden');
-  document.getElementById('newUsername').value=account.user;
+  document.getElementById("adminLogin").classList.add("hidden");
+  document.getElementById("adminPanel").classList.remove("hidden");
+  document.getElementById("newUser").value=data.account.user;
+  document.getElementById("adminProfileName").value=data.name;
+  document.getElementById("loginMessage").textContent="";
  }else{
-  document.getElementById('loginMessage').textContent='نام کاربری یا رمز اشتباه است.';
+  document.getElementById("loginMessage").textContent="نام کاربری یا رمز اشتباه است.";
  }
-};
-
-document.getElementById('logoutButton').onclick=()=>{
+}
+function logout(){
  logged=false;
- panel.classList.add('hidden');
- document.getElementById('adminButton').classList.remove('hidden');
- document.getElementById('logoutButton').classList.add('hidden');
-};
-
-document.getElementById('saveAccount').onclick=()=>{
- const old=document.getElementById('oldPassword').value;
- const next=document.getElementById('newPassword').value;
- const user=document.getElementById('newUsername').value.trim();
-
+ document.getElementById("adminLogin").classList.remove("hidden");
+ document.getElementById("adminPanel").classList.add("hidden");
+ document.getElementById("password").value="";
+}
+function changeAccount(){
  if(!logged)return;
-
- if(old!==account.pass){
-  document.getElementById('accountMessage').textContent='رمز فعلی درست نیست.';
-  return;
+ const old=document.getElementById("oldPass").value;
+ const next=document.getElementById("newPass").value;
+ const user=document.getElementById("newUser").value.trim();
+ const msg=document.getElementById("accountMessage");
+ if(old!==data.account.pass){msg.textContent="رمز فعلی درست نیست.";return}
+ if(!user||next.length<6){msg.textContent="نام کاربری لازم است و رمز باید حداقل ۶ نویسه باشد.";return}
+ data.account={user:user,pass:next};
+ save();
+ document.getElementById("oldPass").value="";
+ document.getElementById("newPass").value="";
+ msg.textContent="اطلاعات ورود ذخیره شد.";
+}
+function backup(){
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="club369-backup.json";a.click();
+ URL.revokeObjectURL(url);
+}
+function restoreBackup(event){
+ if(!logged)return;
+ const file=event.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const imported=JSON.parse(reader.result);
+   if(!imported.progress||!imported.account)throw new Error();
+   data=imported;save();
+   document.getElementById("adminMessage").textContent="نسخه پشتیبان بازیابی شد.";
+  }catch(e){alert("فایل پشتیبان معتبر نیست.")}
+ };
+ reader.readAsText(file);
+}
+function resetProgress(){
+ if(!logged)return;
+ if(confirm("آیا مطمئنی که تمام پیشرفت ۲۱ روزه پاک شود؟")){
+  data.progress={};save();
+  document.getElementById("adminMessage").textContent="پیشرفت پاک شد.";
  }
-
- if(!user||next.length<6){
-  document.getElementById('accountMessage').textContent='نام کاربری را وارد کن و رمز جدید را حداقل ۶ نویسه قرار بده.';
-  return;
- }
-
- account={user:user,pass:next};
- localStorage.setItem('369account',JSON.stringify(account));
-
- document.getElementById('oldPassword').value='';
- document.getElementById('newPassword').value='';
- document.getElementById('accountMessage').textContent='اطلاعات ورود ذخیره شد.';
+}
+document.getElementById("restoreButton").onclick=()=>document.getElementById("restoreFile").click();
+document.getElementById("adminButton").onclick=()=>showPage("admin");
+document.getElementById("logoutButton").onclick=logout;
+document.getElementById("saveProfile").onclick=()=>{
+ if(!logged)return;
+ data.name=document.getElementById("adminProfileName").value.trim()||data.name;
+ save();
+ document.getElementById("adminMessage").textContent="نام پروفایل ذخیره شد.";
 };
-
-document.getElementById('backup').onclick=()=>{
- const data={progress:progress};
- const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
- const a=document.createElement('a');
- a.href=URL.createObjectURL(blob);
- a.download='club369-backup.json';
- a.click();
- URL.revokeObjectURL(a.href);
+document.getElementById("daySelect").innerHTML=Array.from({length:21},(_,i)=>'<option value="'+(i+1)+'">روز '+fa(i+1)+'</option>').join("");
+document.getElementById("daySelect").onchange=e=>{
+ selected=Number(e.target.value);render();
 };
-
+window.addEventListener("resize",()=>{
+ if(document.getElementById("charts").classList.contains("active"))drawCharts();
+});
 render();
 </script>
 </body>
