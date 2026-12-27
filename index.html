@@ -3,72 +3,54 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E12">
-<title>CLUB369 | Personal Growth</title>
+<title>CLUB369</title>
 <style>
-:root{
- --bg:#0B0E12;--panel:#141A21;--panel2:#1A222B;
- --blue:#82CFF0;--green:#66764B;--gold:#C5A45B;
- --white:#F1F3F4;--muted:#9BA7B1;--line:#29333D;
-}
+:root{--bg:#0B0E12;--panel:#141A21;--panel2:#1B2630;--blue:#82CFF0;--green:#66764B;--gold:#C5A45B;--white:#F1F4F6;--muted:#9BA7B1;--line:#293640}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);
- font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif;line-height:1.85}
 button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-header{padding:26px 18px 18px;text-align:center;
- background:linear-gradient(145deg,#17232D,#0B0E12)}
-.brand{font-size:30px;letter-spacing:5px;color:var(--blue);
- font-weight:bold}
-.motto{font-size:11px;color:var(--gold);direction:ltr}
+header{text-align:center;padding:27px 15px 20px;background:linear-gradient(140deg,#1B2A35,#0B0E12)}
+.brand{font-size:32px;font-weight:bold;letter-spacing:5px;color:var(--blue)}
+.motto{font-size:10px;color:var(--gold);direction:ltr}
 header p{font-size:12px;color:var(--muted)}
-nav{display:flex;gap:8px;overflow-x:auto;padding:12px;
- position:sticky;top:0;background:#0B0E12;z-index:5;
- border-bottom:1px solid var(--line)}
-nav button{white-space:nowrap;background:var(--panel);
- color:var(--muted);border:1px solid var(--line);
- border-radius:20px;padding:8px 13px;font-size:12px}
-nav button.active{background:#20313C;color:var(--blue);
- border-color:var(--blue)}
-main{max-width:850px;margin:auto;padding:16px}
+nav{position:sticky;top:0;z-index:10;display:flex;gap:7px;overflow-x:auto;padding:10px;background:#0B0E12;border-bottom:1px solid var(--line)}
+nav button{white-space:nowrap;border:1px solid var(--line);border-radius:20px;padding:8px 13px;background:var(--panel);color:var(--muted);font-size:12px}
+nav button.active{background:#203542;color:var(--blue);border-color:var(--blue)}
+main{max-width:900px;margin:auto;padding:15px}
 .page{display:none}.page.active{display:block}
-h2{font-size:19px;color:var(--blue);margin:10px 0 16px}
+h2{font-size:19px;color:var(--blue);margin:10px 0 17px}
 h3{font-size:15px;color:var(--gold)}
-.card{background:var(--panel);border:1px solid var(--line);
- border-radius:16px;padding:16px;margin-bottom:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:13px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.stat{background:var(--panel2);padding:14px;border-radius:13px}
-.stat strong{display:block;color:var(--blue);font-size:23px}
+.stat{background:var(--panel2);padding:13px;border-radius:12px}
+.stat strong{display:block;color:var(--blue);font-size:22px}
 small,.muted{color:var(--muted)}
-.btn{background:var(--blue);color:#091117;border:0;
- padding:10px 15px;border-radius:10px;font-weight:bold}
-.btn.secondary{background:var(--panel2);color:var(--blue);
- border:1px solid var(--line)}
-.btn.danger{background:#48282B;color:#FFD5D5}
-input,textarea,select{width:100%;background:#0D1319;
- border:1px solid var(--line);border-radius:9px;
- padding:11px;color:white;margin:6px 0 12px}
-textarea{min-height:90px;resize:vertical}
+button.primary{background:var(--blue);color:#091117;border:0;border-radius:9px;padding:10px 15px;font-weight:bold}
+button.secondary{background:var(--panel2);color:var(--blue);border:1px solid var(--line);border-radius:9px;padding:9px 13px}
+button.danger{background:#48282B;color:#FFD5D5;border:0;border-radius:9px;padding:8px 12px}
+input,textarea,select{width:100%;background:#0D1319;border:1px solid var(--line);border-radius:9px;padding:11px;color:white;margin:5px 0 13px}
+textarea{min-height:85px;resize:vertical}
 label{font-size:13px;color:var(--muted)}
-.check{display:flex;align-items:center;gap:10px;
- padding:8px 0;border-bottom:1px solid var(--line)}
-.check input{width:20px;margin:0;accent-color:var(--blue)}
-.progress{height:8px;background:#27313A;border-radius:10px;overflow:hidden}
-.progress span{display:block;height:100%;background:var(--blue);width:0}
+.check{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.check input{width:19px;margin:0;accent-color:var(--blue)}
+.progress{height:8px;border-radius:10px;background:#29343D;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--blue);width:0;transition:width .2s}
 .item{padding:10px 0;border-bottom:1px solid var(--line)}
 .item:last-child{border:0}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:30px}
-a{color:var(--blue)}
-@media(max-width:450px){.grid{grid-template-columns:1fr 1fr}
- main{padding:12px}}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.bar{height:9px;background:#27333C;border-radius:9px;overflow:hidden;margin:6px 0 12px}
+.bar span{display:block;height:100%;background:var(--green)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
+@media(max-width:420px){main{padding:11px}.brand{font-size:27px}}
 </style>
 </head>
 <body>
 <header>
  <div class="brand">CLUB369</div>
  <div class="motto">In the name of god, in the memory of god, for god</div>
- <p>Personal Growth · Discipline · Vision</p>
+ <p>DISCIPLINE · VISION · PERSONAL GROWTH</p>
 </header>
 <nav id="nav">
  <button class="active" data-page="home">خانه</button>
@@ -77,439 +59,330 @@ a{color:var(--blue)}
  <button data-page="goals">اهداف</button>
  <button data-page="mood">حال روزانه</button>
  <button data-page="journal">خاطرات</button>
- <button data-page="habits">عادت‌ها</button>
+ <button data-page="analysis">تحلیل</button>
+ <button data-page="vision">چشم‌انداز</button>
  <button data-page="focus">تمرکز</button>
  <button data-page="finance">مالی</button>
- <button data-page="vision">چشم‌انداز</button>
- <button data-page="breath">تنفس</button>
+ <button data-page="habits">عادت‌ها</button>
  <button data-page="timeline">خط زندگی</button>
+ <button data-page="breath">تنفس</button>
  <button data-page="growth">رشد</button>
  <button data-page="settings">تنظیمات</button>
 </nav>
-<main>
-
-<section class="page active" id="home">
- <h2>مرکز فرماندهی ۳۶۹</h2>
- <div class="card">
-  <small id="today"></small>
-  <h3>امروز، فرصتی تازه برای ساختن خودت است.</h3>
-  <p>با قدم‌های کوچک، آینده‌ای بزرگ بساز.</p>
- </div>
- <div class="grid">
-  <div class="stat"><strong id="practiceStat">۰/۱۸</strong><small>تمرین امروز</small></div>
-  <div class="stat"><strong id="goalStat">۰</strong><small>اهداف ثبت‌شده</small></div>
-  <div class="stat"><strong id="habitStat">۰</strong><small>عادت‌های امروز</small></div>
-  <div class="stat"><strong id="journeyStat">۰/۲۱</strong><small>روزهای مسیر</small></div>
- </div>
- <div class="card">
-  <h3>پیشرفت تمرین امروز</h3>
-  <div class="progress"><span id="homeProgress"></span></div>
-  <p class="muted" id="progressText">هنوز شروع نکردی.</p>
- </div>
- <div class="card">
-  <h3>یادآوری امروز</h3>
-  <p>نظم، از انگیزه ماندگارتر است. امروز فقط یک قدم جلوتر برو.</p>
- </div>
-</section>
-
-<section class="page" id="practice">
- <h2>تمرین ۳۶۹</h2>
- <div class="card">
-  <p>هدف یا خواسته امروزت را بنویس.</p>
-  <textarea id="practiceGoal" placeholder="من می‌خواهم..."></textarea>
-  <h3>صبح · ۳ بار</h3><div id="morning"></div>
-  <h3>ظهر · ۶ بار</h3><div id="noon"></div>
-  <h3>شب · ۹ بار</h3><div id="night"></div>
-  <div class="progress"><span id="practiceProgress"></span></div>
-  <p id="practiceCount" class="muted">۰ از ۱۸</p>
- </div>
-</section>
-
-<section class="page" id="journey">
- <h2>مسیر ۲۱ روزه</h2>
- <div class="card">
-  <p>هر روز یک قدم. استمرار، راز تغییر است.</p>
-  <div id="days"></div>
-  <button class="btn secondary" onclick="resetJourney()">شروع دوباره مسیر</button>
- </div>
-</section>
-
-<section class="page" id="goals">
- <h2>دفتر اهداف</h2>
- <div class="card">
-  <label>هدف جدید</label><input id="goalInput" placeholder="هدف خود را بنویس">
-  <button class="btn" onclick="addGoal()">ثبت هدف</button>
- </div>
- <div class="card" id="goalList"></div>
-</section>
-
-<section class="page" id="mood">
- <h2>ثبت حال روزانه</h2>
- <div class="card">
-  <label>حال امروز</label>
-  <select id="moodValue">
-   <option>عالی</option><option>خوب</option><option>معمولی</option>
-   <option>خسته</option><option>ناراحت</option>
-  </select>
-  <label>انرژی از ۱ تا ۱۰</label>
-  <input id="energy" type="number" min="1" max="10" value="5">
-  <label>تمرکز از ۱ تا ۱۰</label>
-  <input id="concentration" type="number" min="1" max="10" value="5">
-  <label>یادداشت امروز</label>
-  <textarea id="moodNote"></textarea>
-  <button class="btn" onclick="saveMood()">ثبت حال امروز</button>
- </div>
- <div class="card" id="moodHistory"></div>
-</section>
-
-<section class="page" id="journal">
- <h2>خاطرات و شکرگزاری</h2>
- <div class="card">
-  <label>امروز بابت چه چیزی شکرگزارم؟</label>
-  <textarea id="gratitude"></textarea>
-  <label>خاطره یا اتفاق امروز</label>
-  <textarea id="journalText"></textarea>
-  <button class="btn" onclick="saveJournal()">ثبت نوشته</button>
- </div>
- <div class="card" id="journalList"></div>
-</section>
-
-<section class="page" id="habits">
- <h2>ردیاب عادت‌ها</h2>
- <div class="card">
-  <input id="habitInput" placeholder="عادت جدید">
-  <button class="btn" onclick="addHabit()">افزودن عادت</button>
- </div>
- <div class="card" id="habitList"></div>
-</section>
-
-<section class="page" id="focus">
- <h2>اتاق تمرکز</h2>
- <div class="card" style="text-align:center">
-  <h3>زمان باقی‌مانده</h3>
-  <div id="timer" style="font-size:48px;color:var(--blue)">25:00</div>
-  <button class="btn" onclick="startTimer()">شروع</button>
-  <button class="btn secondary" onclick="pauseTimer()">توقف</button>
-  <button class="btn secondary" onclick="resetTimer()">بازنشانی</button>
-  <p class="muted">۲۵ دقیقه تمرکز، ۵ دقیقه استراحت.</p>
- </div>
-</section>
-
-<section class="page" id="finance">
- <h2>مدیریت مالی</h2>
- <div class="card">
-  <label>شرح تراکنش</label><input id="financeTitle" placeholder="مثلاً خرید یا حقوق">
-  <label>مبلغ</label><input id="financeAmount" type="number" min="0" placeholder="مبلغ">
-  <label>نوع</label>
-  <select id="financeType"><option value="in">درآمد</option><option value="out">هزینه</option></select>
-  <button class="btn" onclick="addFinance()">ثبت تراکنش</button>
- </div>
- <div class="grid">
-  <div class="stat"><strong id="income">۰</strong><small>درآمد</small></div>
-  <div class="stat"><strong id="expense">۰</strong><small>هزینه</small></div>
- </div>
- <div class="card" id="financeList"></div>
-</section>
-
-<section class="page" id="vision">
- <h2>Vision Board</h2>
- <div class="card">
-  <label>تصویر ذهنی آینده من</label>
-  <textarea id="visionText" placeholder="زندگی ایده‌آل من..."></textarea>
-  <label>آرزوها و خواسته‌ها</label>
-  <textarea id="visionGoals"></textarea>
-  <button class="btn" onclick="saveVision()">ذخیره چشم‌انداز</button>
- </div>
-</section>
-
-<section class="page" id="breath">
- <h2>آرامش و تنفس</h2>
- <div class="card" style="text-align:center">
-  <div id="breathCircle" style="width:145px;height:145px;border:3px solid var(--blue);
-  border-radius:50%;margin:25px auto;display:grid;place-items:center;
-  color:var(--blue);font-size:19px;transition:transform 4s">آماده‌ای؟</div>
-  <button class="btn" onclick="startBreath()">شروع تمرین</button>
-  <button class="btn secondary" onclick="stopBreath()">توقف</button>
-  <p class="muted">دم آرام، مکث کوتاه، بازدم آرام. اگر احساس ناراحتی کردی متوقف شو.</p>
- </div>
-</section>
-
-<section class="page" id="timeline">
- <h2>خط زمانی زندگی</h2>
- <div class="card">
-  <input id="timelineTitle" placeholder="عنوان اتفاق">
-  <input id="timelineDate" type="date">
-  <textarea id="timelineNote" placeholder="توضیحات"></textarea>
-  <button class="btn" onclick="addTimeline()">ثبت در خط زمانی</button>
- </div>
- <div class="card" id="timelineList"></div>
-</section>
-
-<section class="page" id="growth">
- <h2>نقشه رشد شخصی</h2>
- <div class="card">
-  <h3>سطح فعلی تو</h3>
-  <strong id="level" style="font-size:30px;color:var(--gold)">سطح ۱</strong>
-  <p id="points">۰ امتیاز</p>
-  <div class="progress"><span id="levelProgress"></span></div>
-  <p class="muted">با ثبت اهداف، عادت‌ها و تمرین‌ها امتیاز بگیر.</p>
- </div>
-</section>
-
-<section class="page" id="settings">
- <h2>تنظیمات و پشتیبان‌گیری</h2>
- <div class="card">
-  <h3>پشتیبان‌گیری</h3>
-  <p class="muted">فایل پشتیبان اطلاعاتت را در جای امن نگه دار.</p>
-  <button class="btn" onclick="backup()">دریافت فایل پشتیبان</button>
-  <h3>بازیابی اطلاعات</h3>
-  <input id="restoreFile" type="file" accept=".json,application/json">
-  <button class="btn secondary" onclick="restore()">بازیابی فایل</button>
- </div>
- <div class="card">
-  <h3>حذف اطلاعات</h3>
-  <p class="muted">این کار همه اطلاعات ذخیره‌شده را پاک می‌کند.</p>
-  <button class="btn danger" onclick="clearData()">حذف همه اطلاعات</button>
- </div>
- <div class="card">
-  <p>CLUB369 · نسخه 1.0</p>
-  <p class="muted">ذخیره‌سازی محلی روی دستگاه</p>
- </div>
-</section>
-</main>
-<footer>CLUB369 · BUILD YOUR BEST SELF</footer>
+<main id="app"></main>
+<footer>CLUB369 · YOUR LIFE, YOUR DESIGN</footer>
 
 <script>
 "use strict";
-const KEY="CLUB369_DATABASE";
-const today=()=>{let d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const KEY="CLUB369_DATABASE_V3";
+const $=id=>document.getElementById(id);
+const today=()=>{
+ const d=new Date();
+ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+};
 const fresh=()=>({
  practice:{},practiceGoals:{},journey:{},goals:[],moods:[],
- journals:[],habits:[],finance:[],timeline:[],vision:{text:"",goals:""}
+ journals:[],habits:[],finance:[],timeline:[],
+ vision:{text:"",goals:""}
 });
-let db=fresh();
-function load(){
- try{
-  const x=localStorage.getItem(KEY);
-  if(x){const parsed=JSON.parse(x);db={...fresh(),...parsed}}
- }catch(e){alert("خواندن اطلاعات ذخیره‌شده ممکن نشد.")}
+let db=fresh(),page="home",timer=null,seconds=1500,breathTimer=null,breathStep=0;
+
+function esc(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
-function save(){
+function money(n){return Number(n||0).toLocaleString("fa-IR")}
+function persist(){
  try{
   localStorage.setItem(KEY,JSON.stringify(db));
-  return localStorage.getItem(KEY)!==null;
- }catch(e){alert("ذخیره‌سازی انجام نشد. فضای مرورگر یا تنظیمات حریم خصوصی را بررسی کن.");return false}
-}
-function el(id){return document.getElementById(id)}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function showPage(id){
- document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===id));
- document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===id));
- refresh();
-}
-el("nav").addEventListener("click",e=>{
- const b=e.target.closest("button[data-page]");
- if(b)showPage(b.dataset.page);
-});
-function dayPractice(){return db.practice[today()]||Array(18).fill(false)}
-function renderPractice(){
- let p=dayPractice();
- [["morning",0,3],["noon",3,6],["night",9,9]].forEach(([id,start,n])=>{
-  el(id).innerHTML="";
-  for(let i=0;i<n;i++){
-   let idx=start+i;
-   let label=document.createElement("label");
-   label.className="check";
-   let input=document.createElement("input");
-   input.type="checkbox";input.checked=!!p[idx];
-   input.addEventListener("change",()=>{
-    p[idx]=input.checked;db.practice[today()]=p;save();renderPractice();refreshHome();
-   });
-   label.append(input,document.createTextNode("تمرین "+(i+1)));
-   el(id).append(label);
-  }
- });
- el("practiceGoal").value=db.practiceGoals[today()]||"";
- let n=p.filter(Boolean).length;
- el("practiceCount").textContent=n+" از ۱۸";
- el("practiceProgress").style.width=(n/18*100)+"%";
-}
-el("practiceGoal").addEventListener("input",e=>{
- db.practiceGoals[today()]=e.target.value;save();
-});
-function addGoal(){
- let v=el("goalInput").value.trim();if(!v)return;
- db.goals.push({id:Date.now(),text:v,done:false});
- el("goalInput").value="";save();renderGoals();refreshHome();
-}
-function renderGoals(){
- el("goalList").innerHTML=db.goals.length?"":"هنوز هدفی ثبت نشده است.";
- db.goals.forEach(g=>{
-  let d=document.createElement("div");d.className="item";
-  d.innerHTML=`<label class="check"><input type="checkbox" ${g.done?"checked":""}> <span>${esc(g.text)}</span></label>`;
-  d.querySelector("input").onchange=e=>{g.done=e.target.checked;save();renderGoals();refreshHome()};
-  el("goalList").append(d);
- });
-}
-function renderDays(){
- el("days").innerHTML="";
- for(let i=1;i<=21;i++){
-  let label=document.createElement("label");label.className="check";
-  let input=document.createElement("input");input.type="checkbox";
-  input.checked=!!db.journey[i];
-  input.onchange=()=>{db.journey[i]=input.checked;save();renderDays();refreshHome()};
-  label.append(input,document.createTextNode("روز "+i));
-  el("days").append(label);
+  return JSON.parse(localStorage.getItem(KEY))!==null;
+ }catch(e){
+  alert("ذخیره‌سازی مرورگر در دسترس نیست. از حالت خصوصی خارج شو و فضای دستگاه را بررسی کن.");
+  return false;
  }
 }
-function resetJourney(){
- if(!confirm("پیشرفت ۲۱ روزه پاک شود؟"))return;
- db.journey={};save();renderDays();refreshHome();
+function load(){
+ try{
+  const raw=localStorage.getItem(KEY);
+  if(raw){const x=JSON.parse(raw);db={...fresh(),...x};}
+ }catch(e){alert("اطلاعات قبلی قابل خواندن نیست.");}
 }
-function saveMood(){
- db.moods.unshift({date:today(),mood:el("moodValue").value,
- energy:el("energy").value,concentration:el("concentration").value,note:el("moodNote").value});
- save();renderMood();alert("حال امروز ثبت شد.");
+function setPage(p){
+ page=p;
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));
+ render();
+ window.scrollTo(0,0);
 }
-function renderMood(){
- el("moodHistory").innerHTML="<h3>سوابق حال روزانه</h3>"+db.moods.map(x=>
- `<div class="item"><b>${esc(x.date)} · ${esc(x.mood)}</b><br>
- <small>انرژی: ${esc(x.energy)} · تمرکز: ${esc(x.concentration)}</small>
- <p>${esc(x.note)}</p></div>`).join("");
+$("nav").addEventListener("click",e=>{
+ const b=e.target.closest("[data-page]");
+ if(b)setPage(b.dataset.page);
+});
+function card(title,content){
+ return `<section class="card"><h3>${title}</h3>${content}</section>`;
 }
-function saveJournal(){
- db.journals.unshift({date:today(),gratitude:el("gratitude").value,text:el("journalText").value});
- save();renderJournal();alert("نوشته ذخیره شد.");
+function input(label,id,placeholder="",type="text",value=""){
+ return `<label>${label}</label><input id="${id}" type="${type}" placeholder="${placeholder}" value="${esc(value)}">`;
 }
-function renderJournal(){
- el("journalList").innerHTML=db.journals.map(x=>
- `<div class="item"><b>${esc(x.date)}</b><p>شکرگزاری: ${esc(x.gratitude)}</p><p>${esc(x.text)}</p></div>`).join("");
+function area(label,id,placeholder="",value=""){
+ return `<label>${label}</label><textarea id="${id}" placeholder="${placeholder}">${esc(value)}</textarea>`;
 }
-function addHabit(){
- let v=el("habitInput").value.trim();if(!v)return;
- db.habits.push({id:Date.now(),text:v,days:{}});
- el("habitInput").value="";save();renderHabits();refreshHome();
+function button(text,action,cls="primary"){
+ return `<button class="${cls}" data-action="${action}">${text}</button>`;
 }
-function renderHabits(){
- el("habitList").innerHTML="";
- db.habits.forEach(h=>{
-  let l=document.createElement("label");l.className="check";
-  let c=document.createElement("input");c.type="checkbox";c.checked=!!h.days[today()];
-  c.onchange=()=>{h.days[today()]=c.checked;save();refreshHome();refreshGrowth()};
-  l.append(c,document.createTextNode(h.text));
-  let del=document.createElement("button");del.className="btn danger";del.textContent="حذف";
-  del.onclick=()=>{db.habits=db.habits.filter(x=>x.id!==h.id);save();renderHabits();refreshHome()};
-  let row=document.createElement("div");row.className="item";row.append(l,del);el("habitList").append(row);
- });
-}
-function addFinance(){
- let title=el("financeTitle").value.trim(),amount=Number(el("financeAmount").value);
- if(!title||!Number.isFinite(amount)||amount<=0)return alert("شرح و مبلغ معتبر وارد کن.");
- db.finance.unshift({title,amount,type:el("financeType").value,date:today()});
- el("financeTitle").value="";el("financeAmount").value="";
- save();renderFinance();
-}
-function renderFinance(){
- let inc=db.finance.filter(x=>x.type==="in").reduce((a,x)=>a+x.amount,0);
- let out=db.finance.filter(x=>x.type==="out").reduce((a,x)=>a+x.amount,0);
- el("income").textContent=inc.toLocaleString("fa-IR");
- el("expense").textContent=out.toLocaleString("fa-IR");
- el("financeList").innerHTML=db.finance.map(x=>
- `<div class="item">${esc(x.title)} · ${x.type==="in"?"درآمد":"هزینه"} · ${x.amount.toLocaleString("fa-IR")} · ${esc(x.date)}</div>`).join("");
-}
-function saveVision(){
- db.vision={text:el("visionText").value,goals:el("visionGoals").value};
- save();alert("چشم‌انداز ذخیره شد.");
-}
-function addTimeline(){
- let title=el("timelineTitle").value.trim();if(!title)return;
- db.timeline.unshift({title,date:el("timelineDate").value,note:el("timelineNote").value});
- save();el("timelineTitle").value="";el("timelineNote").value="";renderTimeline();
-}
-function renderTimeline(){
- el("timelineList").innerHTML=db.timeline.map(x=>
- `<div class="item"><b>${esc(x.date)} · ${esc(x.title)}</b><p>${esc(x.note)}</p></div>`).join("");
-}
-function refreshHome(){
- let p=dayPractice().filter(Boolean).length;
- let h=db.habits.filter(x=>x.days[today()]).length;
- let j=Object.values(db.journey).filter(Boolean).length;
- el("practiceStat").textContent=p+"/18";
- el("goalStat").textContent=db.goals.length;
- el("habitStat").textContent=h;
- el("journeyStat").textContent=j+"/21";
- el("homeProgress").style.width=(p/18*100)+"%";
- el("progressText").textContent=p===18?"تمرین امروز کامل شد!":p+" تمرین از ۱۸ تمرین انجام شده.";
-}
-function refreshGrowth(){
- let points=db.goals.filter(x=>x.done).length*10+
+function listEmpty(arr){return arr.length?"":"<p class='muted'>هنوز موردی ثبت نشده است.</p>"}
+function practiceData(){return db.practice[today()]||Array(18).fill(false)}
+function points(){
+ return db.goals.filter(x=>x.done).length*10+
  Object.values(db.journey).filter(Boolean).length*5+
- db.habits.reduce((n,h)=>n+Object.values(h.days).filter(Boolean).length,0)*2+
+ db.habits.reduce((n,h)=>n+Object.values(h.days||{}).filter(Boolean).length*2,0)+
  Object.values(db.practice).reduce((n,p)=>n+p.filter(Boolean).length,0);
- let level=Math.floor(points/100)+1;
- el("points").textContent=points.toLocaleString("fa-IR")+" امتیاز";
- el("level").textContent="سطح "+level.toLocaleString("fa-IR");
- el("levelProgress").style.width=(points%100)+"%";
 }
-function refresh(){
- renderPractice();renderDays();renderGoals();renderMood();renderJournal();
- renderHabits();renderFinance();renderTimeline();
- el("visionText").value=db.vision.text||"";
- el("visionGoals").value=db.vision.goals||"";
- refreshHome();refreshGrowth();
+function home(){
+ let p=practiceData().filter(Boolean).length;
+ let j=Object.values(db.journey).filter(Boolean).length;
+ let h=db.habits.filter(x=>x.days&&x.days[today()]).length;
+ return `<h2>مرکز فرماندهی ۳۶۹</h2>
+ ${card("امروز، فرصت تازه‌ای برای ساختن خودت است",`<p>${new Date().toLocaleDateString("fa-IR",{weekday:"long",year:"numeric",month:"long",day:"numeric"})}</p><p class="muted">با قدم‌های کوچک، آینده‌ای بزرگ بساز.</p>`)}
+ <div class="grid">
+ <div class="stat"><strong>${p}/18</strong><small>تمرین امروز</small></div>
+ <div class="stat"><strong>${db.goals.length}</strong><small>اهداف ثبت‌شده</small></div>
+ <div class="stat"><strong>${h}</strong><small>عادت‌های امروز</small></div>
+ <div class="stat"><strong>${j}/21</strong><small>روزهای مسیر</small></div>
+ </div>
+ ${card("پیشرفت امروز",`<div class="progress"><span style="width:${p/18*100}%"></span></div><p class="muted">${p} تمرین از ۱۸ تمرین انجام شده است.</p>`)}
+ ${card("یادآوری امروز","<p>نظم، از انگیزه ماندگارتر است. امروز فقط یک قدم جلوتر برو.</p>")}
+ ${button("شروع تمرین ۳۶۹","goto:practice","secondary")}
+ `;
 }
-let seconds=1500,timer=null;
-function showTimer(){el("timer").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")}
+function practice(){
+ let p=practiceData();
+ let groups=[["صبح",0,3],["ظهر",3,6],["شب",9,9]];
+ return `<h2>تمرین ۳۶۹</h2>
+ ${card("هدف و خواسته امروز",`${area("خواسته امروزت را بنویس","practiceGoal","من می‌خواهم... ",db.practiceGoals[today()]||"")}`+
+ groups.map(([name,start,n])=>`<h3>${name} · ${n} بار</h3>`+
+ Array.from({length:n},(_,i)=>`<label class="check"><input type="checkbox" data-practice="${start+i}" ${p[start+i]?"checked":""}> تکرار ${i+1}</label>`).join("")).join("")+
+ `<div class="progress"><span style="width:${p.filter(Boolean).length/18*100}%"></span></div><p>${p.filter(Boolean).length} از ۱۸</p>`)}
+ `;
+}
+function journey(){
+ return `<h2>مسیر ۲۱ روزه</h2>
+ ${card("هر روز یک قدم",Array.from({length:21},(_,i)=>{
+ let n=i+1;
+ return `<label class="check"><input type="checkbox" data-day="${n}" ${db.journey[n]?"checked":""}> روز ${n}</label>`;
+ }).join("")+`<p>${Object.values(db.journey).filter(Boolean).length} روز تکمیل شده</p>${button("شروع دوباره","resetJourney","danger")}`)}
+ `;
+}
+function goals(){
+ return `<h2>دفتر اهداف</h2>
+ ${card("هدف تازه",input("عنوان هدف","goalInput","مثلاً یادگیری زبان")+button("ثبت هدف","addGoal"))}
+ ${card("اهداف من",listEmpty(db.goals)+db.goals.map(g=>`<div class="item"><label class="check"><input type="checkbox" data-goal="${g.id}" ${g.done?"checked":""}><span>${esc(g.text)}</span></label>${button("حذف","deleteGoal:"+g.id,"danger")}</div>`).join(""))}
+ `;
+}
+function mood(){
+ return `<h2>ثبت حال روزانه</h2>
+ ${card("حال امروز",`<label>حال و احساس</label><select id="moodValue"><option>عالی</option><option>خوب</option><option>معمولی</option><option>خسته</option><option>ناراحت</option></select>
+ ${input("انرژی از ۱ تا ۱۰","energy","","number","5")}
+ ${input("تمرکز از ۱ تا ۱۰","concentration","","number","5")}
+ ${area("یادداشت امروز","moodNote","امروز چه گذشت؟")}
+ ${button("ثبت حال امروز","saveMood")}`)}
+ ${card("سوابق",listEmpty(db.moods)+db.moods.map(x=>`<div class="item"><b>${esc(x.date)} · ${esc(x.mood)}</b><p>انرژی ${esc(x.energy)} / تمرکز ${esc(x.concentration)}</p><p>${esc(x.note)}</p></div>`).join(""))}
+ `;
+}
+function journal(){
+ return `<h2>خاطرات و شکرگزاری</h2>
+ ${card("ثبت نوشته",area("امروز بابت چه چیزی شکرگزارم؟","gratitude","...")+area("خاطره امروز","journalText","...")+button("ذخیره نوشته","saveJournal"))}
+ ${card("دفتر من",listEmpty(db.journals)+db.journals.map(x=>`<div class="item"><b>${esc(x.date)}</b><p>شکرگزاری: ${esc(x.gratitude)}</p><p>${esc(x.text)}</p></div>`).join(""))}
+ `;
+}
+function analysis(){
+ let done=Object.values(db.practice).reduce((n,p)=>n+p.filter(Boolean).length,0);
+ let total=Object.values(db.practice).length*18;
+ let avg=db.moods.length?db.moods.reduce((n,x)=>n+Number(x.energy||0),0)/db.moods.length:0;
+ let max=Math.max(1,...db.moods.map(x=>Number(x.energy||0)));
+ return `<h2>تحلیل عملکرد</h2>
+ <div class="grid">
+ <div class="stat"><strong>${done}</strong><small>تکرارهای انجام‌شده</small></div>
+ <div class="stat"><strong>${db.goals.filter(x=>x.done).length}</strong><small>اهداف تکمیل‌شده</small></div>
+ <div class="stat"><strong>${db.journals.length}</strong><small>نوشته‌ها</small></div>
+ <div class="stat"><strong>${avg.toFixed(1)}</strong><small>میانگین انرژی</small></div>
+ </div>
+ ${card("تمرین روزانه",`<p>${total?Math.round(done/total*100):0}% از کل تکرارهای برنامه‌ریزی‌شده</p><div class="progress"><span style="width:${total?done/total*100:0}%"></span></div>`)}
+ ${card("روند انرژی",listEmpty(db.moods)+db.moods.slice(0,14).map(x=>`<div class="item">${esc(x.date)} · ${esc(x.mood)}<div class="bar"><span style="width:${Number(x.energy)*10}%"></span></div></div>`).join(""))}
+ `;
+}
+function vision(){
+ return `<h2>Vision Board</h2>
+ ${card("چشم‌انداز آینده",area("زندگی ایده‌آل من","visionText","زندگی دلخواهت را توصیف کن...",db.vision.text)+area("آرزوها و خواسته‌ها","visionGoals","چیزهایی که می‌خواهی...",db.vision.goals)+button("ذخیره چشم‌انداز","saveVision"))}
+ `;
+}
+function focus(){
+ return `<h2>اتاق تمرکز</h2>
+ ${card("تایمر تمرکز",`<div style="text-align:center"><div id="timer" style="font-size:54px;color:var(--blue)">25:00</div>
+ ${button("شروع","startTimer")}${button("توقف","pauseTimer","secondary")}${button("بازنشانی","resetTimer","secondary")}
+ <p class="muted">۲۵ دقیقه تمرکز عمیق، سپس استراحت.</p></div>`)}
+ `;
+}
+function habits(){
+ return `<h2>ردیاب عادت‌ها</h2>
+ ${card("عادت تازه",input("نام عادت","habitInput","مثلاً مطالعه")+button("افزودن عادت","addHabit"))}
+ ${card("عادت‌های من",listEmpty(db.habits)+db.habits.map(h=>`<div class="item"><label class="check"><input type="checkbox" data-habit="${h.id}" ${h.days&&h.days[today()]?"checked":""}> ${esc(h.text)}</label>${button("حذف","deleteHabit:"+h.id,"danger")}</div>`).join(""))}
+ `;
+}
+function finance(){
+ let inc=db.finance.filter(x=>x.type==="in").reduce((n,x)=>n+x.amount,0);
+ let out=db.finance.filter(x=>x.type==="out").reduce((n,x)=>n+x.amount,0);
+ return `<h2>مدیریت مالی</h2>
+ <div class="grid"><div class="stat"><strong>${money(inc)}</strong><small>درآمد</small></div><div class="stat"><strong>${money(out)}</strong><small>هزینه</small></div></div>
+ ${card("تراکنش تازه",input("شرح تراکنش","financeTitle","مثلاً خرید")+input("مبلغ","financeAmount","مبلغ","number")+`<label>نوع تراکنش</label><select id="financeType"><option value="in">درآمد</option><option value="out">هزینه</option></select>${button("ثبت تراکنش","addFinance")}`)}
+ ${card("سوابق تراکنش",listEmpty(db.finance)+db.finance.map(x=>`<div class="item">${esc(x.title)} · ${x.type==="in"?"درآمد":"هزینه"} · ${money(x.amount)} · ${esc(x.date)}</div>`).join(""))}
+ `;
+}
+function timeline(){
+ return `<h2>خط زمانی زندگی</h2>
+ ${card("ثبت اتفاق",input("عنوان","timelineTitle","عنوان اتفاق")+input("تاریخ","timelineDate","","date",today())+area("توضیحات","timelineNote","...")+button("ثبت اتفاق","addTimeline"))}
+ ${card("خاطرات مسیر زندگی",listEmpty(db.timeline)+db.timeline.map(x=>`<div class="item"><b>${esc(x.date)} · ${esc(x.title)}</b><p>${esc(x.note)}</p></div>`).join(""))}
+ `;
+}
+function breath(){
+ return `<h2>اتاق آرامش و تنفس</h2>
+ ${card("تنفس آگاهانه",`<div style="text-align:center"><div id="breathCircle" style="width:145px;height:145px;border:3px solid var(--blue);border-radius:50%;margin:25px auto;display:grid;place-items:center;color:var(--blue);transition:transform 1s">آماده‌ای؟</div>
+ ${button("شروع تمرین","startBreath")}${button("توقف","stopBreath","secondary")}
+ <p class="muted">دم آرام، مکث کوتاه و بازدم آرام. اگر احساس ناراحتی کردی متوقف شو.</p></div>`)}
+ `;
+}
+function growth(){
+ let pt=points(),level=Math.floor(pt/100)+1;
+ return `<h2>نقشه رشد شخصی</h2>
+ ${card("سطح فعلی",`<div style="font-size:34px;color:var(--gold)">سطح ${money(level)}</div><h3>${money(pt)} امتیاز</h3><div class="progress"><span style="width:${pt%100}%"></span></div><p class="muted">${100-pt%100} امتیاز تا سطح بعدی</p>`)}
+ `;
+}
+function settings(){
+ return `<h2>تنظیمات و پشتیبان‌گیری</h2>
+ ${card("پشتیبان‌گیری",`<p class="muted">فایل اطلاعاتت را در جای امن نگه دار.</p>${button("دریافت فایل پشتیبان","backup")}`)}
+ ${card("بازیابی اطلاعات",`<input id="restoreFile" type="file" accept=".json,application/json">${button("بازیابی فایل","restore","secondary")}`)}
+ ${card("وضعیت ذخیره‌سازی",`<p>ذخیره‌سازی محلی در مرورگر</p><p class="muted">اطلاعات با پاک‌شدن داده‌های مرورگر ممکن است از دست بروند. مرتب پشتیبان بگیر.</p>${button("بررسی ذخیره‌سازی","testStorage","secondary")}`)}
+ ${card("حذف همه اطلاعات",`<p class="muted">این کار برگشت‌پذیر نیست.</p>${button("حذف همه اطلاعات","clearData","danger")}`)}
+ `;
+}
+function render(){
+ let views={home,practice,journey,goals,mood,journal,analysis,vision,focus,finance,habits,timeline,breath,growth,settings};
+ $("app").innerHTML=views[page]();
+ if(page==="focus")showTimer();
+}
+function showTimer(){
+ const t=$("timer");if(t)t.textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");
+}
 function startTimer(){
  if(timer)return;
  timer=setInterval(()=>{
-  if(seconds>0){seconds--;showTimer()}
-  else{clearInterval(timer);timer=null;alert("زمان تمرکز تمام شد!")}
+  if(seconds>0){seconds--;showTimer();}
+  else{clearInterval(timer);timer=null;alert("زمان تمرکز تمام شد.");}
  },1000);
 }
-function pauseTimer(){clearInterval(timer);timer=null}
-function resetTimer(){pauseTimer();seconds=1500;showTimer()}
-let breathTimer=null,breathStep=0;
+function pauseTimer(){clearInterval(timer);timer=null;}
+function resetTimer(){pauseTimer();seconds=1500;showTimer();}
 function startBreath(){
- stopBreath();const c=el("breathCircle");
+ stopBreath();
  const steps=[["دم",4000,1.25],["مکث",2000,1.25],["بازدم",6000,1]];
  breathStep=0;
  function next(){
-  const s=steps[breathStep%3];c.textContent=s[0];
-  c.style.transform="scale("+s[2]+")";
-  breathTimer=setTimeout(()=>{breathStep++;next()},s[1]);
+  const c=$("breathCircle");if(!c)return;
+  const s=steps[breathStep%3];c.textContent=s[0];c.style.transform="scale("+s[2]+")";
+  breathTimer=setTimeout(()=>{breathStep++;next();},s[1]);
  }
  next();
 }
 function stopBreath(){
  clearTimeout(breathTimer);breathTimer=null;
- el("breathCircle").textContent="آماده‌ای؟";el("breathCircle").style.transform="scale(1)";
+ const c=$("breathCircle");if(c){c.textContent="آماده‌ای؟";c.style.transform="scale(1)";}
 }
 function backup(){
  const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});
  const url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download="CLUB369-backup-"+today()+".json";a.click();
- URL.revokeObjectURL(url);
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 function restore(){
- let f=el("restoreFile").files[0];if(!f)return alert("اول فایل پشتیبان را انتخاب کن.");
+ const f=$("restoreFile")?.files[0];if(!f)return alert("ابتدا فایل پشتیبان را انتخاب کن.");
  const r=new FileReader();
  r.onload=()=>{
   try{
    const x=JSON.parse(r.result);
    if(!x||typeof x!=="object"||Array.isArray(x))throw Error();
-   if(!confirm("اطلاعات فعلی با اطلاعات فایل جایگزین شود؟"))return;
-   db={...fresh(),...x};if(save()){refresh();alert("بازیابی انجام شد.")}
-  }catch(e
-
-){alert("فایل پشتیبان معتبر نیست.")}
+   if(!confirm("اطلاعات فعلی با فایل پشتیبان جایگزین شود؟"))return;
+   db={...fresh(),...x};
+   if(persist()){alert("بازیابی انجام شد.");render();}
+  }catch(e){alert("فایل پشتیبان معتبر نیست.");}
  };
  r.readAsText(f);
 }
-load();
-el("today").textContent=new Date().toLocaleDateString("fa-IR",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
-refresh();
-showTimer();
-</script>
-</body>
-</html>
+function action(a){
+ if(a.startsWith("goto:"))return setPage(a.split(":")[1]);
+ if(a==="addGoal"){
+  const v=$("goalInput").value.trim();if(!v)return;
+  db.goals.push({id:Date.now(),text:v,done:false});persist();render();return;
+ }
+ if(a.startsWith("deleteGoal:")){
+  const id=Number(a.split(":")[1]);db.goals=db.goals.filter(x=>x.id!==id);persist();render();return;
+ }
+ if(a==="resetJourney"){
+  if(confirm("پیشرفت ۲۱ روزه پاک شود؟")){db.journey={};persist();render();}return;
+ }
+ if(a==="saveMood"){
+  const energy=Number($("energy").value),con=Number($("concentration").value);
+  if(energy<1||energy>10||con<1||con>10)return alert("عدد انرژی و تمرکز باید بین ۱ تا ۱۰ باشد.");
+  db.moods.unshift({date:today(),mood:$("moodValue").value,energy,concentration:con,note:$("moodNote").value});
+  persist();render();alert("حال امروز ثبت شد.");return;
+ }
+ if(a==="saveJournal"){
+  db.journals.unshift({date:today(),gratitude:$("gratitude").value,text:$("journalText").value});
+  persist();render();alert("نوشته ذخیره شد.");return;
+ }
+ if(a==="saveVision"){
+  db.vision={text:$("visionText").value,goals:$("visionGoals").value};
+  persist();alert("چشم‌انداز ذخیره شد.");return;
+ }
+ if(a==="addHabit"){
+  const v=$("habitInput").value.trim();if(!v)return;
+  db.habits.push({id:Date.now(),text:v,days:{}});persist();render();return;
+ }
+ if(a.startsWith("deleteHabit:")){
+  const id=Number(a.split(":")[1]);db.habits=db.habits.filter(x=>x.id!==id);persist();render();return;
+ }
+ if(a==="addFinance"){
+  const title=$("financeTitle").value.trim(),amount=Number($("financeAmount").value);
+  if(!title||!Number.isFinite(amount)||amount<=0)return alert("شرح و مبلغ معتبر وارد کن.");
+  db.finance.unshift({title,amount,type:$("financeType").value,date:today()});persist();render();return;
+ }
+ if(a==="addTimeline"){
+  const title=$("timelineTitle").value.trim();if(!title)return alert("عنوان را وارد کن.");
+  db.timeline.unshift({title,date:$("timelineDate").value,note:$("timelineNote").value});
+  persist();render();return;
+ }
+ if(a==="startTimer")return startTimer();
+ if(a==="pauseTimer")return pauseTimer();
+ if(a==="resetTimer")return resetTimer();
+ if(a==="startBreath")return startBreath();
+ if(a==="stopBreath")return stopBreath();
+ if(a==="backup")return backup();
+ if(a==="restore")return restore();
+ if(a==="testStorage"){
+  try{localStorage.setItem("__club369_test","ok");let ok=localStorage.getItem("__club369_test")==="ok";localStorage.removeItem("__club369_test");alert(ok?"ذخیره‌سازی مرورگر فعال است.":"ذخیره‌سازی مشکل دارد.");}
+  catch(e){alert("ذخیره‌سازی مرورگر فعال نیست.");}
+  return;
+ }
+ if(a==="clearData"){
+  if(confirm("تمام اطلاعات پاک شوند؟")&&confirm("مطمئنی؟ این کار برگشت‌پذیر نیست.")){
+   db=fresh();persist();render();alert("اطلاعات پاک شدند.");
+  }return;
+ }
+}
+$("app").addEventListener("click",e=>{
+ const b=e.target.closest("[data-action]");
+ if(b)action(b.dataset.action);
+});
+$("app").addEventListener("change",e=>{
+ const t=e.target;
+ if(t.dataset.practice!==undefined){
+  const p=practiceData();p[Number(t.dataset.practice)]=
