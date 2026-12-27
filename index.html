@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10130f">
+<title>باشگاه ۳۶۹</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10130f;color:#f2f0e8;font-family:Tahoma,Arial;line-height:1.9}
+.container{max-width:900px;margin:auto;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #394331;padding-bottom:15px}
+.logo{border:2px solid #c7a96b;border-radius:50%;padding:8px 12px;color:#e1c98f;font-weight:bold}
+h1,h2,h3{margin-top:10px}
+.gold{color:#d5b879}
+.muted{color:#a9ad9f;font-size:13px}
+.hero{padding:30px 0}
+.card{background:#1b2119;border:1px solid #394331;border-radius:16px;padding:18px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+button{background:#c7a96b;color:#171910;border:0;border-radius:10px;padding:11px 15px;font-weight:bold;cursor:pointer}
+.alt{background:transparent;border:1px solid #c7a96b;color:#e1c98f}
+input{background:#10130f;color:white;border:1px solid #394331;border-radius:9px;padding:12px;width:100%;margin:6px 0}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.day{background:#222a20;color:white;border:1px solid #394331;padding:9px 2px}
+.day.active{border:2px solid #c7a96b;color:#e1c98f}
+.day.done{background:#394331}
+.task{display:flex;align-items:center;gap:12px;border-bottom:1px solid #394331;padding:12px 0}
+.task input{width:20px;accent-color:#c7a96b}
+.task label{flex:1}
+.progress{height:9px;background:#30382c;border-radius:10px;overflow:hidden}
+.progress div{height:100%;background:#c7a96b;width:0}
+.hidden{display:none!important}
+.notice{background:#292719;border:1px solid #665637;border-radius:10px;padding:12px;font-size:12px;color:#e5d6ae}
+footer{text-align:center;color:#777e70;margin:35px 0;font-size:12px}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+ <div><span class="logo">۳۶۹</span> <strong>باشگاه ۳۶۹</strong></div>
+ <button class="alt" id="adminButton">ورود مدیر</button>
+ <button class="alt hidden" id="logoutButton">خروج</button>
+</header>
+
+<section class="hero">
+ <div class="gold">THE 369 CLUB</div>
+ <h1>In the name of God,<br>in the memory of God,<br>for God</h1>
+ <p class="muted">۲۱ روز برای نظم، آگاهی و رشد درونی.</p>
+ <p class="gold">هر روز یک قدم؛ هر قدم یک تغییر.</p>
+</section>
+
+<div class="grid">
+ <div class="card">
+  <h3>پیشرفت مسیر</h3>
+  <h2 class="gold" id="percent">۰٪</h2>
+  <div class="progress"><div id="bar"></div></div>
+  <p class="muted" id="completed">۰ از ۲۱ روز</p>
+ </div>
+ <div class="card">
+  <h3>روز انتخاب‌شده</h3>
+  <h2 class="gold" id="dayNumber">روز ۱</h2>
+  <p class="muted">فعالیت‌های امروزت را انجام بده.</p>
+ </div>
+</div>
+
+<h3>مسیر ۲۱ روزه</h3>
+<div class="days" id="days"></div>
+
+<div class="card">
+ <h3 id="taskTitle">فعالیت‌های روز اول</h3>
+ <div id="tasks"></div>
+</div>
+
+<section id="login" class="card hidden">
+ <h3>ورود مدیر باشگاه</h3>
+ <input id="username" placeholder="نام کاربری">
+ <input id="password" type="password" placeholder="رمز عبور">
+ <button id="loginButton">ورود به پنل</button>
+ <p class="muted" id="loginMessage"></p>
+</section>
+
+<section id="panel" class="hidden">
+ <h2 class="gold">پنل شخصی مدیر</h2>
+ <div class="grid">
+  <div class="card">
+   <h3>تغییر اطلاعات ورود</h3>
+   <input id="newUsername" placeholder="نام کاربری جدید">
+   <input id="oldPassword" type="password" placeholder="رمز فعلی">
+   <input id="newPassword" type="password" placeholder="رمز جدید، حداقل ۶ نویسه">
+   <button id="saveAccount">ذخیره تغییرات</button>
+   <p class="muted" id="accountMessage"></p>
+  </div>
+  <div class="card">
+   <h3>پشتیبان اطلاعات</h3>
+   <button class="alt" id="backup">دریافت فایل پشتیبان</button>
+   <p class="muted">از اطلاعات پیشرفتت نسخه پشتیبان بگیر.</p>
+  </div>
+ </div>
+ <div class="notice">
+ این نسخه آزمایشی و محلی است. رمز و اطلاعات در مرورگر همین دستگاه ذخیره می‌شوند. برای حفاظت واقعی از پنل در سایت عمومی باید ورود مدیر به سرور امن متصل شود.
+ </div>
+</section>
+
+<footer>باشگاه ۳۶۹ | مسیر آگاهی و رشد</footer>
+</div>
+
+<script>
+const activities=[
+'شروع روز با نیت و شکرگزاری',
+'۱۰ دقیقه سکوت و تنفس آگاهانه',
+'۲۰ دقیقه حرکت و فعالیت بدنی',
+'۲۰ دقیقه مطالعه یا یادگیری',
+'مرور روز و ثبت یک نکته مثبت'
+];
+
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+let selected=1;
+let progress=JSON.parse(localStorage.getItem('369progress')||'{}');
+let account=JSON.parse(localStorage.getItem('369account')||'null')||{user:'369admin',pass:'369369'};
+let logged=false;
+
+function complete(d){
+ return (progress[d]||[]).length===activities.length;
+}
+
+function save(){
+ localStorage.setItem('369progress',JSON.stringify(progress));
+ render();
+}
+
+function render(){
+ const days=document.getElementById('days');
+ days.innerHTML='';
+
+ for(let d=1;d<=21;d++){
+  const b=document.createElement('button');
+  b.className='day'+(selected===d?' active':'')+(complete(d)?' done':'');
+  b.textContent=fa(d);
+  b.onclick=()=>{selected=d;render()};
+  days.appendChild(b);
+ }
+
+ const names=['اول','دوم','سوم','چهارم','پنجم','ششم','هفتم','هشتم','نهم','دهم','یازدهم','دوازدهم','سیزدهم','چهاردهم','پانزدهم','شانزدهم','هفدهم','هجدهم','نوزدهم','بیستم','بیست‌ویکم'];
+
+ document.getElementById('dayNumber').textContent='روز '+fa(selected);
+ document.getElementById('taskTitle').textContent='فعالیت‌های روز '+names[selected-1];
+
+ const box=document.getElementById('tasks');
+ box.innerHTML='';
+
+ activities.forEach((a,i)=>{
+  const row=document.createElement('div');
+  row.className='task';
+
+  const check=document.createElement('input');
+  check.type='checkbox';
+  check.checked=(progress[selected]||[]).includes(i);
+
+  check.onchange=()=>{
+   let arr=progress[selected]||[];
+   progress[selected]=check.checked?[...arr,i]:arr.filter(x=>x!==i);
+   save();
+  };
+
+  const label=document.createElement('label');
+  label.textContent=a;
+  row.append(check,label);
+  box.appendChild(row);
+ });
+
+ let total=0;
+ for(let d=1;d<=21;d++)if(complete(d))total++;
+
+ let pct=Math.round(total/21*100);
+ document.getElementById('percent').textContent=fa(pct)+'٪';
+ document.getElementById('bar').style.width=pct+'%';
+ document.getElementById('completed').textContent=fa(total)+' از ۲۱ روز تکمیل شده';
+}
+
+const login=document.getElementById('login');
+const panel=document.getElementById('panel');
+
+document.getElementById('adminButton').onclick=()=>{
+ login.classList.toggle('hidden');
+ login.scrollIntoView({behavior:'smooth'});
+};
+
+document.getElementById('loginButton').onclick=()=>{
+ const u=document.getElementById('username').value;
+ const p=document.getElementById('password').value;
+
+ if(u===account.user && p===account.pass){
+  logged=true;
+  login.classList.add('hidden');
+  panel.classList.remove('hidden');
+  document.getElementById('adminButton').classList.add('hidden');
+  document.getElementById('logoutButton').classList.remove('hidden');
+  document.getElementById('newUsername').value=account.user;
+ }else{
+  document.getElementById('loginMessage').textContent='نام کاربری یا رمز اشتباه است.';
+ }
+};
+
+document.getElementById('logoutButton').onclick=()=>{
+ logged=false;
+ panel.classList.add('hidden');
+ document.getElementById('adminButton').classList.remove('hidden');
+ document.getElementById('logoutButton').classList.add('hidden');
+};
+
+document.getElementById('saveAccount').onclick=()=>{
+ const old=document.getElementById('oldPassword').value;
+ const next=document.getElementById('newPassword').value;
+ const user=document.getElementById('newUsername').value.trim();
+
+ if(!logged)return;
+
+ if(old!==account.pass){
+  document.getElementById('accountMessage').textContent='رمز فعلی درست نیست.';
+  return;
+ }
+
+ if(!user||next.length<6){
+  document.getElementById('accountMessage').textContent='نام کاربری را وارد کن و رمز جدید را حداقل ۶ نویسه قرار بده.';
+  return;
+ }
+
+ account={user:user,pass:next};
+ localStorage.setItem('369account',JSON.stringify(account));
+
+ document.getElementById('oldPassword').value='';
+ document.getElementById('newPassword').value='';
+ document.getElementById('accountMessage').textContent='اطلاعات ورود ذخیره شد.';
+};
+
+document.getElementById('backup').onclick=()=>{
+ const data={progress:progress};
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download='club369-backup.json';
+ a.click();
+ URL.revokeObjectURL(a.href);
+};
+
+render();
+</script>
+</body>
+</html>
